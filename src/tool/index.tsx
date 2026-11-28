@@ -9,9 +9,9 @@ import type { License } from '../license/index.js';
 import { ProductPills, type Stage } from '../status/index.js';
 import { CopyButton } from './copy.js';
 import { MARKS } from './marks.js';
-import { TOOLS, toolInfo, toolName, type ToolId } from './tools.js';
+import { FAMILY, toolInfo, toolName, type ToolId } from './tools.js';
 
-export { TOOLS, toolInfo, toolName, type ToolId, type ToolInfo } from './tools.js';
+export { TOOLS, FAMILY, toolInfo, toolName, type ToolId, type ToolInfo } from './tools.js';
 export { MARKS } from './marks.js';
 export { CopyButton } from './copy.js';
 
@@ -200,7 +200,7 @@ export type WorksItem = { name: string; logo?: { light: string; dark?: string };
 export type WorksWith = { title: string; note?: string; items: WorksItem[] };
 
 /**
- * "Why <tool> · the short version": three benefits, and the other Addis tools. A tool can put a
+ * "Why <tool> · the short version": three benefits, and "More from Addis" (FAMILY, less this tool). A tool can put a
  * "Works with" card in the third benefit's place instead.
  */
 export function Why({ tool, benefits, works }: { tool: ToolId } & (
@@ -220,9 +220,9 @@ export function Why({ tool, benefits, works }: { tool: ToolId } & (
         ))}
         {works && <Works works={works} />}
         <div className="akt-card">
-          <h3>Addis tools<small>they work together</small></h3>
+          <h3>More from Addis</h3>
           <div className="akt-family">
-            {TOOLS.filter((t) => t.id !== tool).map((t) => (
+            {FAMILY.filter((id) => id !== tool).map(toolInfo).map((t) => (
               <a key={t.id} className="akt-row" href={`https://${t.domain}`}>
                 <strong><Mark tool={t.id} size={18} />{t.name ?? t.id}</strong>
                 <span>{t.short}</span>

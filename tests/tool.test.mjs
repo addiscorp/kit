@@ -86,8 +86,25 @@ test('why lists three benefits and the other tools, linked to their sites, never
   assert.equal(doc.querySelector('h2').textContent, 'Why woredathe short version');
   assert.equal(doc.querySelectorAll('.akt-dash').length, 3);
   const rows = [...doc.querySelectorAll('.akt-row')];
-  assert.deepEqual(rows.map((r) => r.getAttribute('href')), kit.TOOLS.filter((t) => t.id !== 'woreda').map((t) => `https://${t.domain}`));
+  assert.deepEqual(rows.map((r) => r.getAttribute('href')), kit.FAMILY.filter((id) => id !== 'woreda').map((id) => `https://${kit.toolInfo(id).domain}`));
   assert.ok(!rows.some((r) => r.getAttribute('href') === 'https://woreda.addis.gg'), 'woreda must not list itself');
+});
+
+// Sami, 28 Nov: the card is "More from Addis", with no line under the title. ava leads; simien and gild are
+// in; rixse, kebele and gelada are out (their sites stay, so they keep their marks and colours).
+test('"More from Addis": ava first, then p8, simien, mirab, woreda, gild, harar, SecureCore; no subtitle', () => {
+  const benefits = [{ title: 'a', text: '1' }, { title: 'b', text: '2' }, { title: 'c', text: '3' }];
+  const card = page(h(kit.Why, { tool: 'rixse', benefits })).querySelector('.akt-family').parentElement;
+  const h3 = card.querySelector('h3');
+  assert.equal(h3.textContent, 'More from Addis');
+  assert.equal(h3.querySelector('small'), null);
+  const rows = [...card.querySelectorAll('.akt-row')].map((r) => [r.querySelector('strong').textContent, r.getAttribute('href')]);
+  assert.deepEqual(rows, [
+    ['ava', 'https://heyava.ca'], ['p8', 'https://p8.addis.gg'], ['simien', 'https://simien.dev'], ['mirab', 'https://mirab.addis.gg'],
+    ['woreda', 'https://woreda.addis.gg'], ['gild', 'https://gild.addis.gg'], ['harar', 'https://harar.addis.gg'], ['SecureCore', 'https://securecore.addis.gg'],
+  ]);
+  // Every row draws its own mark.
+  assert.ok([...card.querySelectorAll('.akt-row strong')].every((s) => s.querySelector('svg')));
 });
 
 test('docs mark the page you are on, with or without a trailing slash', () => {
@@ -112,7 +129,7 @@ test('a tool with a display name shows it everywhere it is named; the others sho
   assert.equal(docs.querySelector('.akt-side .akt-brand').textContent, 'SecureCoredocs');
   // In another tool's family list: the display name for securecore, the id for every other tool.
   const names = [...page(h(kit.Why, { tool: 'harar', benefits })).querySelectorAll('.akt-row strong')].map((s) => s.textContent);
-  assert.deepEqual(names, kit.TOOLS.filter((t) => t.id !== 'harar').map((t) => (t.id === 'securecore' ? 'SecureCore' : t.id)));
+  assert.deepEqual(names, kit.FAMILY.filter((id) => id !== 'harar').map((id) => (id === 'securecore' ? 'SecureCore' : id)));
   assert.equal(page(h(kit.ToolSite, { tool: 'harar' }, null)).querySelector('.akt-brand').textContent, 'harar');
 });
 
@@ -136,7 +153,7 @@ test('a "works with" card takes the third benefit’s place: logos where given, 
   };
   const doc = page(h(kit.Why, { tool: 'securecore', benefits: [{ title: 'a', text: '1' }, { title: 'b', text: '2' }], works }));
   const cards = [...doc.querySelectorAll('.akt-cards > .akt-card')];
-  assert.deepEqual(cards.map((c) => c.querySelector('h3').firstChild.textContent), ['a', 'b', 'Works with', 'Addis tools']);
+  assert.deepEqual(cards.map((c) => c.querySelector('h3').firstChild.textContent), ['a', 'b', 'Works with', 'More from Addis']);
   const rows = [...cards[2].querySelectorAll('.akt-work')];
   assert.deepEqual(rows.map((r) => r.querySelector('strong').textContent), ['WordPress', 'WooCommerce', 'Some Plugin']);
   // Light and dark logos, switched by the theme like the marks; one logo when it reads on both grounds.
