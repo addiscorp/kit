@@ -219,19 +219,26 @@ export function Why({ tool, benefits, works }: { tool: ToolId } & (
           </div>
         ))}
         {works && <Works works={works} />}
-        <div className="akt-card">
-          <h3>More from Addis</h3>
-          <div className="akt-family">
-            {FAMILY.filter((id) => id !== tool).map(toolInfo).map((t) => (
-              <a key={t.id} className="akt-row" href={`https://${t.domain}`}>
-                <strong><Mark tool={t.id} size={18} />{t.name ?? t.id}</strong>
-                <span>{t.short}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        <MoreFromAddis tool={tool} />
       </div>
     </section>
+  );
+}
+
+/** The "More from Addis" card: FAMILY in order, less the site it is on. For a site that builds its own Why. */
+export function MoreFromAddis({ tool }: { tool: ToolId }) {
+  return (
+    <div className="akt-card">
+      <h3>More from Addis</h3>
+      <div className="akt-family">
+        {FAMILY.filter((id) => id !== tool).map(toolInfo).map((t) => (
+          <a key={t.id} className="akt-row" href={`https://${t.domain}`}>
+            <strong><Mark tool={t.id} size={18} />{t.name ?? t.id}</strong>
+            <span>{t.short}</span>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 

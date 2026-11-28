@@ -105,6 +105,8 @@ test('"More from Addis": ava first, then p8, simien, mirab, woreda, gild, harar,
   ]);
   // Every row draws its own mark.
   assert.ok([...card.querySelectorAll('.akt-row strong')].every((s) => s.querySelector('svg')));
+  // A site that builds its own Why (securecore) uses the same card.
+  assert.equal(page(h(kit.MoreFromAddis, { tool: 'rixse' })).querySelector('.akt-card').outerHTML, card.outerHTML);
 });
 
 test('docs mark the page you are on, with or without a trailing slash', () => {
