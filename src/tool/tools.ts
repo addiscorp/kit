@@ -1,5 +1,5 @@
-// The Addis tools: the family every tool site lists, in the order addis.gg shows them.
-export type ToolId = 'rixse' | 'mirab' | 'woreda' | 'kebele' | 'gelada' | 'harar' | 'p8' | 'securecore' | 'gild';
+// The Addis tools: every product a tool site can be, or name in its "More from Addis" card.
+export type ToolId = 'ava' | 'simien' | 'rixse' | 'mirab' | 'woreda' | 'kebele' | 'gelada' | 'harar' | 'p8' | 'securecore' | 'gild';
 
 export type ToolInfo = {
   id: ToolId;
@@ -12,6 +12,8 @@ export type ToolInfo = {
 };
 
 export const TOOLS: ToolInfo[] = [
+  { id: 'ava', domain: 'heyava.ca', short: 'Your assistant, on your computer.' },
+  { id: 'simien', domain: 'simien.dev', short: 'Build your own models.' },
   { id: 'rixse', domain: 'rixse.addis.gg', short: 'The gateway. Agents ask, you decide.' },
   { id: 'mirab', domain: 'mirab.addis.gg', short: 'Agents in VMs on your own machine.' },
   { id: 'woreda', domain: 'woreda.addis.gg', short: 'Self-hosted GitHub Actions runners.' },
@@ -22,6 +24,12 @@ export const TOOLS: ToolInfo[] = [
   { id: 'securecore', name: 'SecureCore', domain: 'securecore.addis.gg', short: 'Every WordPress plugin in its own sandbox.' },
   { id: 'gild', domain: 'gild.addis.gg', short: 'Channels where people and agents work together.' },
 ];
+
+/**
+ * The "More from Addis" card on every tool site, in this order: ava first, then the projects in
+ * addis.gg's order (Sami, 28 Nov). rixse, kebele and gelada left the list but keep their sites.
+ */
+export const FAMILY: ToolId[] = ['ava', 'p8', 'simien', 'mirab', 'woreda', 'gild', 'harar', 'securecore'];
 
 export function toolInfo(id: ToolId): ToolInfo {
   const info = TOOLS.find((t) => t.id === id);
