@@ -100,6 +100,16 @@ test('ring={null} writes no inline style, for a strict Content-Security-Policy',
   assert.equal(html({ who: MERON, ring: null }).getAttribute('style'), null);
 });
 
+test('phoneSettings: a section inside the menu, under who is signed in, shown only at phone width', () => {
+  const el = html({ who: MERON, phoneSettings: h('div', { className: 'theme-row' }, h('span', null, 'Appearance')) });
+  const settings = el.querySelector('.ak-account-menu .ak-account-head + .ak-account-settings');
+  assert.ok(settings && settings.querySelector('.theme-row'), 'right under the name and email, before the links');
+  assert.equal(html({ who: MERON }).querySelector('.ak-account-settings'), null, 'nothing when the app gives none');
+  const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
+  assert.match(css, /\.ak-account-settings \{ display: none; \}/);
+  assert.match(css, /@media \(max-width: 480px\) \{\n  \.ak-account-settings \{ display: grid;/);
+});
+
 test('two controls on one page each control their own menu', () => {
   const host = document.createElement('div');
   host.innerHTML = renderToString(h('div', null, h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } }), h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } })));
@@ -172,7 +182,7 @@ test('kit.css: the bare Sign out shows only signed in with no one to show; the r
   assert.match(css, /background: var\(--ak-account-ring, var\(--ak-accent\)\)/);
   assert.match(css, /\.ak-account-links a:focus-visible, \.ak-account-signout:focus-visible \{[^}]*outline: 2px solid var\(--ak-accent\)/, 'keyboard focus is an outline (kit#27)');
   assert.doesNotMatch(css, /\.ak-account[^{]*focus-visible[^{]*\{[^}]*outline: none/, 'no account focus style takes the outline away');
-  const phone = css.slice(css.indexOf('@media (max-width: 480px) {\n  .ak-account-first'));
-  assert.match(phone, /^@media \(max-width: 480px\) \{\n  \.ak-account-first \{ display: none; \}\n  \.ak-account-pill \{[^}]*background: none; box-shadow: none/, 'on a phone the pill is just the photo');
+  const phone = css.slice(css.indexOf('@media (max-width: 480px) {\n  .ak-account-settings'));
+  assert.match(phone, /^@media \(max-width: 480px\) \{\n  \.ak-account-settings \{[^}]*\}\n  \.ak-account-first \{ display: none; \}\n  \.ak-account-pill \{[^}]*background: none; box-shadow: none/, 'on a phone the pill is just the photo');
   assert.match(phone, /\.ak-account-pill:hover, \.ak-account-pill\[aria-expanded="true"\] \{ box-shadow: none; \}/, 'no capsule ring on hover or while open either (it would beat the plain phone rule)');
 });
