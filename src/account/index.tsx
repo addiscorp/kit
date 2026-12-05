@@ -35,6 +35,8 @@ export type AccountMenuProps = {
   /**
    * Inside the menu, under who is signed in, at phone width only (≤480px): the controls a phone's header has no
    * room for beside the pill, such as the theme switch (Sami, 5 Dec). On wider screens they stay where the app put them.
+   * Give each row as a `<div>` (a label, then the control), and hide the app's own copies at the same breakpoint,
+   * so only one of each is ever on screen and in the accessibility tree.
    */
   phoneSettings?: ReactNode;
   labels?: Partial<AccountLabels>;
