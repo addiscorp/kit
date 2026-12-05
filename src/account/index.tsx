@@ -79,7 +79,7 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
   useLayoutEffect(() => {
     if (!read || !root.current) return;
     const state = read();
-    fillAccount(root.current, state.who, state.signedIn);
+    fillAccount(root.current, state.who, state.signedIn, state.signInHref);
   }, [read]);
   useEffect(() => {
     if (!open) return;
