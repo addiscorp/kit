@@ -40,6 +40,7 @@ test('signed in: the pill shows the first name and photo; the menu starts closed
   const menuId = pill.getAttribute('aria-controls');
   assert.ok(el.querySelector(`[id="${menuId}"].ak-account-menu`), 'the pill controls its own menu');
   assert.equal(el.querySelector('.ak-account-first').textContent, 'Meron');
+  assert.equal(pill.getAttribute('aria-label'), 'Signed in as Meron Tesfaye', 'a screen reader hears who is signed in');
   assert.equal(el.querySelectorAll('img.ak-account-photo[src="https://example.test/m.png"]').length, 2, 'the pill and the menu');
   const menu = el.querySelector('.ak-account-menu');
   assert.ok(menu.hasAttribute('hidden'));
@@ -71,8 +72,10 @@ test('an app sets its own links, picture page, ring, action and words', () => {
 
 test('fillAccount fills a pre-rendered control: names, email, both photos, and which half shows', () => {
   const el = html({ who: null });
+  assert.equal(el.querySelector('.ak-account-pill').getAttribute('aria-label'), 'Your account');
   kit.fillAccount(el, MERON);
   assert.deepEqual({ ...el.dataset }, { account: 'signed-in', who: 'shown' });
+  assert.equal(el.querySelector('.ak-account-pill').getAttribute('aria-label'), 'Signed in as Meron Tesfaye', 'filled in, the pill names who');
   assert.equal(el.querySelector('.ak-account-first').textContent, 'Meron');
   assert.equal(el.querySelector('.ak-account-name').textContent, 'Meron Tesfaye');
   assert.equal(el.querySelector('.ak-account-email').hidden, false);
@@ -91,6 +94,10 @@ test('fillAccount fills a pre-rendered control: names, email, both photos, and w
   const fresh = html({ who: null });
   alone(fresh, MERON);
   assert.equal(fresh.querySelector('.ak-account-first').textContent, 'Meron');
+});
+
+test('ring={null} writes no inline style, for a strict Content-Security-Policy', () => {
+  assert.equal(html({ who: MERON, ring: null }).getAttribute('style'), null);
 });
 
 test('two controls on one page each control their own menu', () => {

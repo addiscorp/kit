@@ -23,9 +23,16 @@ export type AccountIcon = 'account' | 'security' | 'apps' | 'support' | 'family'
 export type AccountLink = { label: string; href: string; icon?: AccountIcon };
 
 /** The words the control shows, for an app that translates them. */
-export type AccountLabels = { signIn: string; signOut: string; menu: string; changePicture: string };
+export type AccountLabels = {
+  signIn: string; signOut: string;
+  /** The pill's accessible name while no one is filled in. */
+  menu: string;
+  /** The pill's accessible name once someone is: `{name}` becomes their name, so a screen reader hears who is signed in. */
+  menuNamed: string;
+  changePicture: string;
+};
 
-export const ACCOUNT_LABELS: AccountLabels = { signIn: 'Sign in', signOut: 'Sign out', menu: 'Your account', changePicture: 'Change your picture' };
+export const ACCOUNT_LABELS: AccountLabels = { signIn: 'Sign in', signOut: 'Sign out', menu: 'Your account', menuNamed: 'Signed in as {name}', changePicture: 'Change your picture' };
 
 /**
  * account.addis.gg's sections for every Addis account (addiscorp/account lib/account-paths.ts, without
@@ -62,6 +69,9 @@ export function fillAccount(root: HTMLElement, who: AccountWho | null, signedIn:
   if (signIn && signInHref) signIn.setAttribute('href', signInHref);
   root.dataset.who = who ? 'shown' : 'none';
   if (!who) return;
+  const pill = root.querySelector<HTMLElement>('.ak-account-pill');
+  const named = pill?.dataset.labelNamed;
+  if (pill && named) pill.setAttribute('aria-label', named.split('{name}').join(who.name));
   const name = root.querySelector('.ak-account-name');
   if (name) name.textContent = who.name;
   const first = root.querySelector('.ak-account-first');
