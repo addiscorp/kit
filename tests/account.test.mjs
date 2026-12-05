@@ -9,6 +9,9 @@ for (const name of ['window', 'document', 'navigator', 'HTMLElement', 'Node', 'K
   Object.defineProperty(globalThis, name, { value: dom.window[name], configurable: true, writable: true });
 }
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// The menu carries a ThemeToggle, which reads the system theme and follows <html data-theme>.
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+globalThis.MutationObserver = dom.window.MutationObserver;
 
 const React = await import('react');
 const { act } = React;
@@ -54,7 +57,7 @@ test('signed in: the pill shows the first name and photo; the menu starts closed
   const out = menu.querySelector('form.ak-account-out');
   assert.equal(out.getAttribute('action'), '/auth/signout/');
   assert.equal(out.getAttribute('method'), 'post');
-  assert.match(el.getAttribute('style'), /--ak-account-ring:conic-gradient\(#078930 0deg 120deg, #fcdd09 120deg 240deg, #da121a 240deg 360deg\)/, 'the addis flag by default');
+  assert.match(el.getAttribute('style'), /--ak-account-ring:conic-gradient\(#078930 0deg 120deg, var\(--ak-flag-yellow, #fcdd09\) 120deg 240deg, #da121a 240deg 360deg\)/, 'the addis flag by default');
 });
 
 test('an app sets its own links, picture page, ring, action and words', () => {
@@ -137,6 +140,27 @@ test('two ThemeToggles on one page agree: flipping one updates the other\'s stat
   await act(async () => root.unmount());
 });
 
+test('the theme switch sits in the menu right above Sign out, on phones only; theme={false} leaves it out', () => {
+  const el = html({ who: MERON });
+  const row = el.querySelector('.ak-account-menu .ak-account-theme');
+  assert.ok(row, 'a theme row');
+  assert.equal(row.nextElementSibling.className, 'ak-account-out', 'directly above Sign out');
+  assert.equal(row.querySelector('span').textContent, 'Appearance');
+  assert.ok(row.querySelector('button.ak-theme-toggle'));
+  assert.equal(html({ who: MERON, theme: false }).querySelector('.ak-account-theme'), null);
+  const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
+  assert.match(css, /\.ak-account-theme \{ display: none; \}/, 'hidden on wider screens');
+  assert.match(css, /@media \(max-width: 480px\) \{[\s\S]*?\.ak-account-theme \{ display: flex;/, 'shown on phones');
+});
+
+test('the flag ring\'s yellow is a deeper gold in light themes and the flag\'s own in dark', () => {
+  assert.match(kit.ADDIS_RING, /var\(--ak-flag-yellow, #fcdd09\)/);
+  const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
+  assert.match(css, /:root \{[^}]*--ak-flag-yellow: #c99700/);
+  assert.match(css, /:root\[data-theme="dark"\] \{[^}]*--ak-flag-yellow: #fcdd09/);
+  assert.match(css, /:root:not\(\[data-theme="light"\]\) \{[^}]*--ak-flag-yellow: #fcdd09/);
+});
+
 test('two controls on one page each control their own menu', () => {
   const host = document.createElement('div');
   host.innerHTML = renderToString(h('div', null, h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } }), h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } })));
@@ -210,6 +234,6 @@ test('kit.css: the bare Sign out shows only signed in with no one to show; the r
   assert.match(css, /\.ak-account-links a:focus-visible, \.ak-account-signout:focus-visible \{[^}]*outline: 2px solid var\(--ak-accent\)/, 'keyboard focus is an outline (kit#27)');
   assert.doesNotMatch(css, /\.ak-account[^{]*focus-visible[^{]*\{[^}]*outline: none/, 'no account focus style takes the outline away');
   const phone = css.slice(css.indexOf('@media (max-width: 480px) {\n  .ak-account-settings'));
-  assert.match(phone, /^@media \(max-width: 480px\) \{\n  \.ak-account-settings \{[^}]*\}\n  \.ak-account-first \{ display: none; \}\n  \.ak-account-pill \{[^}]*background: none; box-shadow: none/, 'on a phone the pill is just the photo');
+  assert.match(phone, /^@media \(max-width: 480px\) \{\n(?:  [^\n]*\n)*?  \.ak-account-first \{ display: none; \}\n  \.ak-account-pill \{[^}]*background: none; box-shadow: none/, 'on a phone the pill is just the photo');
   assert.match(phone, /\.ak-account-pill:hover, \.ak-account-pill\[aria-expanded="true"\] \{ box-shadow: none; \}/, 'no capsule ring on hover or while open either (it would beat the plain phone rule)');
 });

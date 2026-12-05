@@ -14,6 +14,7 @@
   --ak-width: 1080px;
   --ak-font: ui-monospace, monospace;
   --ak-display: system-ui, sans-serif;
+  --ak-flag-yellow: #c99700; /* the account ring's yellow: a deeper gold on light grounds */
 }
 :root[data-theme="dark"] {
   --ak-ground: #0b0c0e;
@@ -25,6 +26,7 @@
   --ak-accent: #6e9bff;
   --ak-edge: #23252a;
   --ak-header-bg: rgb(0 0 0 / .3);
+  --ak-flag-yellow: #fcdd09;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -37,6 +39,7 @@
     --ak-accent: #6e9bff;
     --ak-edge: #23252a;
     --ak-header-bg: rgb(0 0 0 / .3);
+    --ak-flag-yellow: #fcdd09;
   }
 }
 
@@ -208,12 +211,16 @@
 .ak-account-icon { flex: none; color: var(--ak-soft); }
 .ak-account-out { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--ak-edge); }
 .ak-account-signout { color: var(--ak-soft); }
+/* The theme switch's row, right above Sign out: phones only, where the header has no room for the switch. */
+.ak-account-theme { display: none; }
 /* Phone-only settings inside the menu (the theme switch, say): hidden on wider screens, where the app shows them itself. */
 .ak-account-settings { display: none; }
 .ak-account-settings > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; min-height: 40px; font: 500 14px/1.3 var(--ak-display); }
 /* On a phone the pill is just the photo in its ring: no name, no capsule around it (Sami, 5 Dec). */
 @media (max-width: 480px) {
   .ak-account-settings { display: grid; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--ak-edge); }
+  .ak-account-theme { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 6px 12px; padding-top: 12px; border-top: 1px solid var(--ak-edge); font: 500 14px/1.3 var(--ak-display); }
+  .ak-account-theme + .ak-account-out { margin-top: 0; padding-top: 0; border-top: 0; }
   .ak-account-first { display: none; }
   .ak-account-pill { min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 50%; }
   .ak-account-pill:hover, .ak-account-pill[aria-expanded="true"] { box-shadow: none; }

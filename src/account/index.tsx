@@ -12,6 +12,7 @@
 //   could disagree on holds one placeholder character and carries suppressHydrationWarning.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
+import { ThemeToggle } from '../theme/index.js';
 import { ACCOUNT_LABELS, ADDIS_RING, accountLinks, fillAccount, firstName, type AccountIcon, type AccountLabels, type AccountLink, type AccountState, type AccountWho } from './shared.js';
 
 export type AccountMenuProps = {
@@ -39,6 +40,11 @@ export type AccountMenuProps = {
    * so only one of each is ever on screen and in the accessibility tree.
    */
   phoneSettings?: ReactNode;
+  /**
+   * The theme switch, in the menu right above "Sign out", at phone width only (Sami, 5 Dec): every app gets it, since
+   * a phone's header has no room for it beside the pill. `false` leaves it out (an app with no light/dark theme).
+   */
+  theme?: boolean;
   labels?: Partial<AccountLabels>;
   /** The root's id: what `accountScript` finds it by on a pre-rendered page. */
   id?: string;
@@ -81,7 +87,7 @@ function Photo({ who, size }: { who: AccountWho | null; size: number }) {
   );
 }
 
-export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, phoneSettings, labels, id, read }: AccountMenuProps) {
+export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, phoneSettings, theme = true, labels, id, read }: AccountMenuProps) {
   const words = { ...ACCOUNT_LABELS, ...labels };
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -129,6 +135,7 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
           <div className="ak-account-links">
             {links.map((l) => <a key={l.href} href={l.href}>{l.icon ? <Icon name={l.icon} /> : null}{l.label}</a>)}
           </div>
+          {theme ? <div className="ak-account-theme"><span>{words.theme}</span><ThemeToggle /></div> : null}
           {'action' in signOut ? (
             <form className="ak-account-out" action={signOut.action} method="post">
               <button type="submit" className="ak-account-signout">{words.signOut}</button>
