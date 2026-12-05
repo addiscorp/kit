@@ -164,3 +164,46 @@
   .ak-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ak-menu { width: min(480px, calc(100vw - 24px)); }
 }
+
+/* The account control (src/account): "Sign in" for a visitor; signed in, a pill (photo in a ring, first
+   name) that opens a small menu. Colours come from the --ak tokens; the ring from --ak-account-ring. */
+.ak-account { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ak-account[data-account="signed-in"] > .ak-account-signin, .ak-account:not([data-account="signed-in"]) > .ak-account-in { display: none; }
+.ak-account:not([data-account="signed-in"][data-who="none"]) > .ak-account-bare,
+.ak-account[data-who="none"] .ak-account-pill, .ak-account[data-who="none"] .ak-account-menu { display: none; }
+.ak-account-in { display: flex; align-items: center; gap: 10px; }
+.ak-account-bare { margin: 0; }
+.ak-account-signin { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ak-panel);
+  box-shadow: inset 0 0 0 1.5px var(--ak-edge); color: var(--ak-ink); font: 600 14px var(--ak-display); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.ak-account-signin:hover { box-shadow: inset 0 0 0 1.5px var(--ak-accent); }
+.ak-account-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 12rem; padding: 0 16px 0 4px; border: 0; border-radius: 999px;
+  background: var(--ak-panel); box-shadow: inset 0 0 0 1.5px var(--ak-edge); color: var(--ak-ink); font: 600 14px var(--ak-display); cursor: pointer; }
+.ak-account-pill:hover, .ak-account-pill[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--ak-accent); }
+.ak-account-pill:focus-visible, .ak-account-signin:focus-visible, .ak-account-edit:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: 2px; }
+.ak-account-first { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ak-account-ring { display: inline-grid; place-items: center; flex: none; padding: 2px; border-radius: 50%; background: var(--ak-account-ring, var(--ak-accent)); }
+.ak-account-ring > * { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--ak-panel); border-radius: 50%; object-fit: cover; }
+.ak-account-initial { display: inline-grid; place-items: center; background: var(--ak-ink); color: var(--ak-ground); font: 700 13px var(--ak-display); }
+.ak-account-ring > [hidden] { display: none; }
+.ak-account-menu { position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; width: min(264px, calc(100vw - 32px)); padding: 6px; border-radius: 14px;
+  background: var(--ak-panel); color: var(--ak-ink); box-shadow: 0 0 0 1px var(--ak-edge), 0 12px 32px rgb(0 0 0 / .28); }
+.ak-account-menu[hidden] { display: none; }
+.ak-account-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 10px 10px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--ak-edge); }
+.ak-account-frame { grid-row: 1 / span 2; position: relative; }
+.ak-account-frame .ak-account-ring > * { width: 48px; height: 48px; }
+.ak-account-frame .ak-account-initial { font-size: 20px; }
+.ak-account-edit { position: absolute; right: -5px; bottom: -5px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ak-menu); color: var(--ak-ink); box-shadow: 0 0 0 2px var(--ak-panel); }
+.ak-account-edit:hover { background: var(--ak-edge); }
+.ak-account-edit .ak-account-icon { width: 12px; height: 12px; color: inherit; }
+.ak-account-name { align-self: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px var(--ak-display); }
+.ak-account-email { align-self: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ak-soft); font-size: 13px; }
+.ak-account-email[hidden] { display: none; }
+.ak-account-links { display: grid; }
+.ak-account-links a, .ak-account-signout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 0; border-radius: 9px; background: none;
+  color: inherit; font: 500 14px/1.3 var(--ak-display); text-align: left; text-decoration: none; cursor: pointer; }
+.ak-account-links a:hover, .ak-account-signout:hover, .ak-account-links a:focus-visible, .ak-account-signout:focus-visible { background: var(--ak-menu); outline: none; }
+.ak-account-icon { flex: none; color: var(--ak-soft); }
+.ak-account-out { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--ak-edge); }
+.ak-account-signout { color: var(--ak-soft); }
+@media (max-width: 480px) { .ak-account-first { display: none; } .ak-account-pill { padding: 0 4px; } }

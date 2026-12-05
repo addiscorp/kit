@@ -75,6 +75,40 @@ const p8: License = {                                                   // a for
 - **`note`** on the page is for what the product must add: a part that keeps an upstream license.
 - **`href`** moves the page from `/license/`.
 
+## The account control
+
+`AccountMenu` is the standard account control for every Addis app (Sami, 5 Dec), top right, often in the
+Header's `end` slot. Signed out, it shows a plain "Sign in". Signed in, it shows a pill with the photo
+(or initial) in a ring and the first name. The pill opens a small menu:
+- the photo again, with a pencil to change it;
+- the name and email;
+- the account links;
+- "Sign out".
+
+Escape, a click outside, or focus leaving closes the menu.
+
+```tsx
+import { AccountMenu, accountLinks } from '@addiscorp/kit';
+
+<AccountMenu
+  who={{ name: 'Meron Tesfaye', initial: 'M', email: 'meron@example.com', avatarUrl }} // or null
+  signInHref="/auth/login/?returnTo=%2F"
+  signOut={{ action: '/auth/signout/' }}        // or { onSelect: () => … } in a desktop app
+  links={accountLinks()}                        // account.addis.gg's sections (the default)
+  ring="#FFE14D"                                // any CSS background; the addis flag by default
+  action={<a href="/dashboard/">Dashboard</a>}  // optional, beside the pill
+/>
+```
+
+A pre-rendered page renders it with `who={null}`, an `id`, and `read`, its own strict reader of the
+display cookies. `read` fills the control on every mount, client-side navigations included. Right after
+the control, the page puts the script `accountScript(id, readSource)` returns, which fills it before
+first paint. That script carries a `__name` stand-in, because Cloudflare's bundler adds calls to one.
+Signed in with no one to show gives a bare "Sign out". `labels` translates the words. The helpers
+(`accountLinks`, `accountScript`, `fillAccount`, `ADDIS_RING`, the types) live in a module without
+`'use client'`, so a server component can call them. `read` is a function, so render `<AccountMenu read={…}>`
+from a client component: a server component can't pass a function to it.
+
 ## Make it yours
 
 - **Colours and fonts** are variables. Set your brand's after importing `kit.css`:
