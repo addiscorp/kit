@@ -37,10 +37,11 @@ test('signed in: the pill shows the first name and photo; the menu starts closed
   assert.deepEqual({ ...el.dataset }, { account: 'signed-in', who: 'shown' });
   const pill = el.querySelector('button.ak-account-pill');
   assert.equal(pill.getAttribute('aria-expanded'), 'false');
-  assert.equal(pill.getAttribute('aria-controls'), 'acct-menu');
+  const menuId = pill.getAttribute('aria-controls');
+  assert.ok(el.querySelector(`[id="${menuId}"].ak-account-menu`), 'the pill controls its own menu');
   assert.equal(el.querySelector('.ak-account-first').textContent, 'Meron');
   assert.equal(el.querySelectorAll('img.ak-account-photo[src="https://example.test/m.png"]').length, 2, 'the pill and the menu');
-  const menu = el.querySelector('#acct-menu');
+  const menu = el.querySelector('.ak-account-menu');
   assert.ok(menu.hasAttribute('hidden'));
   assert.equal(menu.querySelector('.ak-account-name').textContent, 'Meron Tesfaye');
   assert.equal(menu.querySelector('.ak-account-email').textContent, 'meron@example.test');
@@ -64,6 +65,7 @@ test('an app sets its own links, picture page, ring, action and words', () => {
   assert.equal(el.querySelector('.ak-account-links a').getAttribute('href'), 'https://account.heyava.ca/account');
   assert.match(el.getAttribute('style'), /--ak-account-ring:#FFE14D/);
   assert.equal(el.querySelector('.ak-account-in > a.dash').textContent, 'Dashboard', 'the main action sits beside the pill');
+  assert.ok(el.querySelector('.ak-account-menu + a.dash'), 'after the menu, so Tab from the open pill reaches the menu first');
   assert.equal(el.querySelector('.ak-account-signout').textContent, 'Se déconnecter');
 });
 
@@ -87,6 +89,43 @@ test('fillAccount fills a pre-rendered control: names, email, both photos, and w
   const fresh = html({ who: null });
   alone(fresh, MERON);
   assert.equal(fresh.querySelector('.ak-account-first').textContent, 'Meron');
+});
+
+test('two controls on one page each control their own menu', () => {
+  const host = document.createElement('div');
+  host.innerHTML = renderToString(h('div', null, h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } }), h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } })));
+  const ids = [...host.querySelectorAll('.ak-account-pill')].map((b) => b.getAttribute('aria-controls'));
+  assert.equal(new Set(ids).size, 2);
+  for (const id of ids) assert.equal(host.querySelectorAll(`[id="${id}"]`).length, 1);
+});
+
+test('accountScript: the inline script fills the control before React, even with a bundler\'s __name in the source', () => {
+  document.body.insertAdjacentHTML('beforeend', `<div id="pre">${renderToString(h(kit.AccountMenu, { who: null, id: 'pre-acct', signInHref: '/', signOut: { action: '/o' } }))}</div>`);
+  const script = kit.accountScript('pre-acct', '({ signedIn: true, who: { name: "Meron Tesfaye", initial: "M" } })');
+  // What Cloudflare's bundler does to the function's text: wraps it in __name(fn, "name").
+  const bundled = script.replace(/\(function fillAccount/, '(__name(function fillAccount').replace(/\}\)\(r,s\.who/, '}, "fillAccount"))(r,s.who');
+  assert.notEqual(bundled, script, 'the test really adds __name');
+  new Function(bundled.replace('catch(e){}', 'catch(e){throw e}'))();
+  const el = document.getElementById('pre-acct');
+  assert.deepEqual({ ...el.dataset }, { account: 'signed-in', who: 'shown' });
+  assert.equal(el.querySelector('.ak-account-first').textContent, 'Meron');
+  document.getElementById('pre').remove();
+});
+
+test('read: a pre-rendered page\'s control fills itself on every mount (a client-side navigation, say)', async () => {
+  const container = document.getElementById('root');
+  const root = createRoot(container);
+  const read = () => ({ signedIn: true, who: { name: 'Abebe Bikila', initial: 'A' } });
+  await act(async () => root.render(h(kit.AccountMenu, { who: null, read, signInHref: '/', signOut: { action: '/o' } })));
+  assert.equal(container.querySelector('.ak-account').dataset.account, 'signed-in');
+  assert.equal(container.querySelector('.ak-account-first').textContent, 'Abebe');
+  await act(async () => root.unmount());
+});
+
+test('the helpers are plain values a server component can call: no \'use client\' in their module', () => {
+  const src = readFileSync(new URL('../dist/account/shared.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /^['"]use client['"]/m);
+  assert.equal(kit.accountLinks('https://account.heyava.ca', { family: true }).length, 5);
 });
 
 test('the menu opens from the pill and closes on Escape (focus back on the pill), a click outside, and focus leaving', async () => {

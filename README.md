@@ -100,10 +100,13 @@ import { AccountMenu, accountLinks } from '@addiscorp/kit';
 />
 ```
 
-A pre-rendered page renders it with `who={null}` and an `id`. It then calls `fillAccount(element, who)`
-before first paint, from an inline script that holds `fillAccount`'s source text (the function is
-self-contained), and again after hydration. Signed in with no one to show gives
-`fillAccount(element, null, true)`, which shows a bare "Sign out". `labels` translates the words.
+A pre-rendered page renders it with `who={null}`, an `id`, and `read`, its own strict reader of the
+display cookies. `read` fills the control on every mount, client-side navigations included. Right after
+the control, the page puts the script `accountScript(id, readSource)` returns, which fills it before
+first paint. That script carries a `__name` stand-in, because Cloudflare's bundler adds calls to one.
+Signed in with no one to show gives a bare "Sign out". `labels` translates the words. The helpers
+(`accountLinks`, `accountScript`, `fillAccount`, `ADDIS_RING`, the types) live in a module without
+`'use client'`, so a server component can call them.
 
 ## Make it yours
 

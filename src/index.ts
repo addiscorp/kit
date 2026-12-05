@@ -3,6 +3,7 @@
 // brand's colours (see README).
 export * from './header/index.js';
 export * from './account/index.js';
+export * from './account/shared.js';
 export * from './footer/index.js';
 export * from './theme/index.js';
 export * from './license/index.js';

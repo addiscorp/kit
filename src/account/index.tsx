@@ -10,43 +10,9 @@
 //   with `fillAccount`, from an inline script right after it and again once React has hydrated. React then
 //   never draws the name or photo itself, so hydration has nothing to disagree with: every text node it
 //   could disagree on holds one placeholder character and carries suppressHydrationWarning.
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
-/** Who is signed in, as the control shows them. */
-export type AccountWho = {
-  name: string;
-  /** One character, shown when there is no photo. */
-  initial: string;
-  /** An https URL without credentials. */
-  avatarUrl?: string;
-  email?: string;
-};
-
-export type AccountIcon = 'account' | 'security' | 'apps' | 'support' | 'family';
-
-export type AccountLink = { label: string; href: string; icon?: AccountIcon };
-
-/** The words the control shows, for an app that translates them. */
-export type AccountLabels = { signIn: string; signOut: string; menu: string; changePicture: string };
-
-export const ACCOUNT_LABELS: AccountLabels = { signIn: 'Sign in', signOut: 'Sign out', menu: 'Your account', changePicture: 'Change your picture' };
-
-/**
- * account.addis.gg's sections for every Addis account (addiscorp/account lib/account-paths.ts, without
- * the staff-only ones), in its order and words. Titles only: short labels translate cleanly.
- */
-export function accountLinks(origin = 'https://account.addis.gg', { family = false } = {}): AccountLink[] {
-  return [
-    { label: 'Account', href: `${origin}/account`, icon: 'account' },
-    { label: 'Security', href: `${origin}/account/security`, icon: 'security' },
-    { label: 'Apps', href: `${origin}/account/apps`, icon: 'apps' },
-    ...(family ? [{ label: 'Family', href: `${origin}/account/family`, icon: 'family' as const }] : []),
-    { label: 'Support', href: `${origin}/account/support`, icon: 'support' },
-  ];
-}
-
-/** The three colours of the addis mark's flag, in equal thirds clockwise from the top. */
-export const ADDIS_RING = 'conic-gradient(#078930 0deg 120deg, #fcdd09 120deg 240deg, #da121a 240deg 360deg)';
+import { ACCOUNT_LABELS, ADDIS_RING, accountLinks, fillAccount, firstName, type AccountIcon, type AccountLabels, type AccountLink, type AccountState, type AccountWho } from './shared.js';
 
 export type AccountMenuProps = {
   /** Who is signed in; null for a visitor, or for a pre-rendered page that `fillAccount` fills. */
@@ -64,8 +30,14 @@ export type AccountMenuProps = {
   /** Beside the pill: the app's main action ("Dashboard"), signed in only. */
   action?: ReactNode;
   labels?: Partial<AccountLabels>;
-  /** The root's id, for `fillAccount` to find it. */
+  /** The root's id: what `accountScript` finds it by on a pre-rendered page. */
   id?: string;
+  /**
+   * A pre-rendered page's reader (its display cookies, say): called on every mount, a client-side
+   * navigation included, and drawn in with `fillAccount`, so the control is right without React drawing
+   * who it is. Leave it out when `who` is known at render.
+   */
+  read?: () => AccountState;
 };
 
 /** A no-break space: the text node `fillAccount` replaces. */
@@ -89,33 +61,6 @@ function Icon({ name }: { name: AccountIcon | 'edit' }) {
   );
 }
 
-/** The first name: the name up to its first space. */
-export function firstName(name: string): string {
-  return name.trim().split(/\s+/)[0] ?? name;
-}
-
-/**
- * Draws `who` into a rendered AccountMenu (`root` is its element): which half shows, the names, the
- * email, and the photo or initial in both places. Text and attributes only, never markup. Self-contained,
- * so a pre-rendered site can put its source text in an inline script.
- */
-export function fillAccount(root: HTMLElement, who: { name: string; initial: string; avatarUrl?: string; email?: string } | null, signedIn: boolean = who !== null): void {
-  root.dataset.account = signedIn ? 'signed-in' : 'signed-out';
-  root.dataset.who = who ? 'shown' : 'none';
-  if (!who) return;
-  const text = (selector: string, value: string) => { const el = root.querySelector(selector); if (el) el.textContent = value; };
-  text('.ak-account-name', who.name);
-  text('.ak-account-first', who.name.trim().split(/\s+/)[0] || who.name);
-  const email = root.querySelector<HTMLElement>('.ak-account-email');
-  if (email) { email.textContent = who.email ?? ''; email.hidden = !who.email; }
-  root.querySelectorAll<HTMLElement>('.ak-account-initial').forEach((el) => { el.textContent = who.initial; el.hidden = Boolean(who.avatarUrl); });
-  root.querySelectorAll<HTMLImageElement>('img.ak-account-photo').forEach((img) => {
-    if (who.avatarUrl) img.setAttribute('src', who.avatarUrl);
-    else img.removeAttribute('src');
-    img.hidden = !who.avatarUrl;
-  });
-}
-
 /** The photo (or initial) in its ring, at one size. */
 function Photo({ who, size }: { who: AccountWho | null; size: number }) {
   return (
@@ -126,11 +71,16 @@ function Photo({ who, size }: { who: AccountWho | null; size: number }) {
   );
 }
 
-export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, labels, id }: AccountMenuProps) {
+export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, labels, id, read }: AccountMenuProps) {
   const words = { ...ACCOUNT_LABELS, ...labels };
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  useLayoutEffect(() => {
+    if (!read || !root.current) return;
+    const state = read();
+    fillAccount(root.current, state.who, state.signedIn);
+  }, [read]);
   useEffect(() => {
     if (!open) return;
     const outside = (e: Event) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
@@ -144,7 +94,8 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
       document.removeEventListener('keydown', key);
     };
   }, [open]);
-  const menuId = `${id ?? 'ak-account'}-menu`;
+  // Unique on the page (two controls, say a header and a drawer), and the same on the server and in the browser.
+  const menuId = `${useId()}menu`;
   return (
     <div id={id} className="ak-account" data-account={who ? 'signed-in' : 'signed-out'} data-who={who ? 'shown' : 'none'} ref={root}
       style={{ '--ak-account-ring': ring } as CSSProperties} suppressHydrationWarning>
@@ -154,7 +105,6 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
           <Photo who={who} size={28} />
           <span className="ak-account-first" aria-hidden="true" suppressHydrationWarning>{who ? firstName(who.name) : PLACEHOLDER}</span>
         </button>
-        {action}
         <div id={menuId} className="ak-account-menu" hidden={!open}>
           <div className="ak-account-head">
             <span className="ak-account-frame">
@@ -177,6 +127,8 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
             </div>
           )}
         </div>
+        {/* After the menu, so a keyboard user opening it reaches its links first. */}
+        {action}
       </span>
       {/* Signed in, but who it is can't be shown (a pre-rendered page's cookie was missing or refused): no
           pill, so a plain Sign out. */}
