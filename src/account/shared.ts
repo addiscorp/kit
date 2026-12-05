@@ -29,10 +29,12 @@ export type AccountLabels = {
   menu: string;
   /** The pill's accessible name once someone is: `{name}` becomes their name, so a screen reader hears who is signed in. */
   menuNamed: string;
+  /** The theme switch's row in the menu (phones). */
+  theme: string;
   changePicture: string;
 };
 
-export const ACCOUNT_LABELS: AccountLabels = { signIn: 'Sign in', signOut: 'Sign out', menu: 'Your account', menuNamed: 'Signed in as {name}', changePicture: 'Change your picture' };
+export const ACCOUNT_LABELS: AccountLabels = { signIn: 'Sign in', signOut: 'Sign out', menu: 'Your account', menuNamed: 'Signed in as {name}', theme: 'Appearance', changePicture: 'Change your picture' };
 
 /**
  * account.addis.gg's sections for every Addis account (addiscorp/account lib/account-paths.ts, without
@@ -49,8 +51,12 @@ export function accountLinks(origin = 'https://account.addis.gg', { family = fal
   ];
 }
 
-/** The three colours of the addis mark's flag, in equal thirds clockwise from the top. */
-export const ADDIS_RING = 'conic-gradient(#078930 0deg 120deg, #fcdd09 120deg 240deg, #da121a 240deg 360deg)';
+/**
+ * The three colours of the addis mark's flag, in equal thirds clockwise from the top. The yellow is
+ * `--ak-flag-yellow`: the flag's #fcdd09 in dark, a deeper gold in light, where the pale yellow vanished against
+ * a cream page (Sami, 5 Dec).
+ */
+export const ADDIS_RING = 'conic-gradient(#078930 0deg 120deg, var(--ak-flag-yellow, #fcdd09) 120deg 240deg, #da121a 240deg 360deg)';
 
 /** The first name: the name up to its first space. */
 export function firstName(name: string): string {
