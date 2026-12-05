@@ -105,7 +105,7 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
       <a className="ak-account-signin" href={signInHref} suppressHydrationWarning>{words.signIn}</a>
       <span className="ak-account-in">
         <button ref={button} type="button" className="ak-account-pill" aria-label={who ? words.menuNamed.split('{name}').join(who.name) : words.menu}
-          data-label-named={words.menuNamed} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((o) => !o)}>
+          data-label-named={words.menuNamed} suppressHydrationWarning aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((o) => !o)}>
           <Photo who={who} size={28} />
           <span className="ak-account-first" aria-hidden="true" suppressHydrationWarning>{who ? firstName(who.name) : PLACEHOLDER}</span>
         </button>
