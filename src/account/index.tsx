@@ -25,8 +25,11 @@ export type AccountMenuProps = {
   links?: AccountLink[];
   /** Where the pencil on the photo goes. Default: the Avatar section of account.addis.gg. */
   pictureHref?: string;
-  /** The ring around the photo: any CSS background (a colour or a gradient). Default: the addis flag. */
-  ring?: string;
+  /**
+   * The ring around the photo: any CSS background (a colour or a gradient). Default: the addis flag. `null` writes
+   * no inline style, for a site whose Content-Security-Policy refuses them: it sets `--ak-account-ring` in its CSS.
+   */
+  ring?: string | null;
   /** Beside the pill: the app's main action ("Dashboard"), signed in only. */
   action?: ReactNode;
   labels?: Partial<AccountLabels>;
@@ -98,10 +101,11 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
   const menuId = `${useId()}menu`;
   return (
     <div id={id} className="ak-account" data-account={who ? 'signed-in' : 'signed-out'} data-who={who ? 'shown' : 'none'} ref={root}
-      style={{ '--ak-account-ring': ring } as CSSProperties} suppressHydrationWarning>
+      style={ring === null ? undefined : ({ '--ak-account-ring': ring } as CSSProperties)} suppressHydrationWarning>
       <a className="ak-account-signin" href={signInHref} suppressHydrationWarning>{words.signIn}</a>
       <span className="ak-account-in">
-        <button ref={button} type="button" className="ak-account-pill" aria-label={words.menu} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((o) => !o)}>
+        <button ref={button} type="button" className="ak-account-pill" aria-label={who ? words.menuNamed.split('{name}').join(who.name) : words.menu}
+          data-label-named={words.menuNamed} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((o) => !o)}>
           <Photo who={who} size={28} />
           <span className="ak-account-first" aria-hidden="true" suppressHydrationWarning>{who ? firstName(who.name) : PLACEHOLDER}</span>
         </button>
