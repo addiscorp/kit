@@ -32,6 +32,13 @@ export type AccountMenuProps = {
   ring?: string | null;
   /** Beside the pill: the app's main action ("Dashboard"), signed in only. */
   action?: ReactNode;
+  /**
+   * Inside the menu, under who is signed in, at phone width only (≤480px): the controls a phone's header has no
+   * room for beside the pill, such as the theme switch (Sami, 5 Dec). On wider screens they stay where the app put them.
+   * Give each row as a `<div>` (a label, then the control), and hide the app's own copies at the same breakpoint,
+   * so only one of each is ever on screen and in the accessibility tree.
+   */
+  phoneSettings?: ReactNode;
   labels?: Partial<AccountLabels>;
   /** The root's id: what `accountScript` finds it by on a pre-rendered page. */
   id?: string;
@@ -74,7 +81,7 @@ function Photo({ who, size }: { who: AccountWho | null; size: number }) {
   );
 }
 
-export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, labels, id, read }: AccountMenuProps) {
+export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, phoneSettings, labels, id, read }: AccountMenuProps) {
   const words = { ...ACCOUNT_LABELS, ...labels };
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -118,6 +125,7 @@ export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), 
             <strong className="ak-account-name" suppressHydrationWarning>{who?.name ?? PLACEHOLDER}</strong>
             <span className="ak-account-email" hidden={!who?.email} suppressHydrationWarning>{who?.email ?? PLACEHOLDER}</span>
           </div>
+          {phoneSettings ? <div className="ak-account-settings">{phoneSettings}</div> : null}
           <div className="ak-account-links">
             {links.map((l) => <a key={l.href} href={l.href}>{l.icon ? <Icon name={l.icon} /> : null}{l.label}</a>)}
           </div>

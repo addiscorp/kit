@@ -34,7 +34,12 @@ export function ThemeToggle() {
       if (!savedTheme()) apply(systemTheme());
     };
     media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
+    // Every toggle on the page follows <html data-theme>, whoever changed it: an app can show one in its header and
+    // another in the account menu (AccountMenu phoneSettings), and each must say the real state to a screen reader.
+    const root = document.documentElement;
+    const follow = new MutationObserver(() => setDark(root.dataset.theme === 'dark'));
+    follow.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { media.removeEventListener('change', onChange); follow.disconnect(); };
   }, []);
 
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
