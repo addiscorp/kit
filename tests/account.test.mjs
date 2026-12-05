@@ -163,4 +163,6 @@ test('kit.css: the bare Sign out shows only signed in with no one to show; the r
   const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
   assert.match(css, /\.ak-account:not\(\[data-account="signed-in"\]\[data-who="none"\]\) > \.ak-account-bare/);
   assert.match(css, /background: var\(--ak-account-ring, var\(--ak-accent\)\)/);
+  assert.match(css, /\.ak-account-links a:focus-visible, \.ak-account-signout:focus-visible \{[^}]*outline: 2px solid var\(--ak-accent\)/, 'keyboard focus is an outline (kit#27)');
+  assert.doesNotMatch(css, /focus-visible[^{]*\{[^}]*outline: none/, 'no focus style takes the outline away');
 });

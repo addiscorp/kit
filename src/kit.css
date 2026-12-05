@@ -202,7 +202,9 @@
 .ak-account-links { display: grid; }
 .ak-account-links a, .ak-account-signout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 0; border-radius: 9px; background: none;
   color: inherit; font: 500 14px/1.3 var(--ak-display); text-align: left; text-decoration: none; cursor: pointer; }
-.ak-account-links a:hover, .ak-account-signout:hover, .ak-account-links a:focus-visible, .ak-account-signout:focus-visible { background: var(--ak-menu); outline: none; }
+.ak-account-links a:hover, .ak-account-signout:hover { background: var(--ak-menu); }
+/* Keyboard focus is an outline in the brand colour, not only a background change (addiscorp/kit#27). */
+.ak-account-links a:focus-visible, .ak-account-signout:focus-visible { background: var(--ak-menu); outline: 2px solid var(--ak-accent); outline-offset: -2px; }
 .ak-account-icon { flex: none; color: var(--ak-soft); }
 .ak-account-out { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--ak-edge); }
 .ak-account-signout { color: var(--ak-soft); }
