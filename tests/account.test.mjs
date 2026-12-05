@@ -167,4 +167,5 @@ test('kit.css: the bare Sign out shows only signed in with no one to show; the r
   assert.doesNotMatch(css, /\.ak-account[^{]*focus-visible[^{]*\{[^}]*outline: none/, 'no account focus style takes the outline away');
   const phone = css.slice(css.indexOf('@media (max-width: 480px) {\n  .ak-account-first'));
   assert.match(phone, /^@media \(max-width: 480px\) \{\n  \.ak-account-first \{ display: none; \}\n  \.ak-account-pill \{[^}]*background: none; box-shadow: none/, 'on a phone the pill is just the photo');
+  assert.match(phone, /\.ak-account-pill:hover, \.ak-account-pill\[aria-expanded="true"\] \{ box-shadow: none; \}/, 'no capsule ring on hover or while open either (it would beat the plain phone rule)');
 });
