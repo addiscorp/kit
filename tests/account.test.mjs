@@ -82,6 +82,8 @@ test('fillAccount fills a pre-rendered control: names, email, both photos, and w
   assert.ok([...el.querySelectorAll('img.ak-account-photo')].every((i) => i.hidden && !i.hasAttribute('src')), 'no photo: the initial');
   assert.deepEqual([...el.querySelectorAll('.ak-account-initial')].map((i) => [i.textContent, i.hidden]), [['A', false], ['A', false]]);
   assert.equal(el.querySelector('.ak-account-email').hidden, true, 'no email, no empty line');
+  kit.fillAccount(el, null, false, '/auth/login/?returnTo=%2Fbrand%2F%3Fa%3D1');
+  assert.equal(el.querySelector('a.ak-account-signin').getAttribute('href'), '/auth/login/?returnTo=%2Fbrand%2F%3Fa%3D1', '"Sign in" comes back to this exact page');
   kit.fillAccount(el, null, true);
   assert.deepEqual({ ...el.dataset }, { account: 'signed-in', who: 'none' }, 'signed in with no one to show: the bare Sign out');
   // A pre-rendered site puts its source text in an inline script: it must run on its own.
@@ -101,7 +103,7 @@ test('two controls on one page each control their own menu', () => {
 
 test('accountScript: the inline script fills the control before React, even with a bundler\'s __name in the source', () => {
   document.body.insertAdjacentHTML('beforeend', `<div id="pre">${renderToString(h(kit.AccountMenu, { who: null, id: 'pre-acct', signInHref: '/', signOut: { action: '/o' } }))}</div>`);
-  const script = kit.accountScript('pre-acct', '({ signedIn: true, who: { name: "Meron Tesfaye", initial: "M" } })');
+  const script = kit.accountScript('pre-acct', '({ signedIn: true, who: { name: "Meron Tesfaye", initial: "M" }, signInHref: "/in?here" })');
   // What Cloudflare's bundler does to the function's text: wraps it in __name(fn, "name").
   const bundled = script.replace(/\(function fillAccount/, '(__name(function fillAccount').replace(/\}\)\(r,s\.who/, '}, "fillAccount"))(r,s.who');
   assert.notEqual(bundled, script, 'the test really adds __name');
@@ -109,6 +111,7 @@ test('accountScript: the inline script fills the control before React, even with
   const el = document.getElementById('pre-acct');
   assert.deepEqual({ ...el.dataset }, { account: 'signed-in', who: 'shown' });
   assert.equal(el.querySelector('.ak-account-first').textContent, 'Meron');
+  assert.equal(el.querySelector('a.ak-account-signin').getAttribute('href'), '/in?here');
   document.getElementById('pre').remove();
 });
 
