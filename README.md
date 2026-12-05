@@ -106,7 +106,8 @@ the control, the page puts the script `accountScript(id, readSource)` returns, w
 first paint. That script carries a `__name` stand-in, because Cloudflare's bundler adds calls to one.
 Signed in with no one to show gives a bare "Sign out". `labels` translates the words. The helpers
 (`accountLinks`, `accountScript`, `fillAccount`, `ADDIS_RING`, the types) live in a module without
-`'use client'`, so a server component can call them.
+`'use client'`, so a server component can call them. `read` is a function, so render `<AccountMenu read={…}>`
+from a client component: a server component can't pass a function to it.
 
 ## Make it yours
 
