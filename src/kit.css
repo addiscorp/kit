@@ -170,6 +170,8 @@
 
 /* The account control (src/account): "Sign in" for a visitor; signed in, a pill (photo in a ring, first
    name) that opens a small menu. Colours come from the --ak tokens; the ring from --ak-account-ring. */
+/* Every part of the control sizes its padding inside its box, whatever the site's own box-sizing (a row's hover never spills past the menu). */
+.ak-account, .ak-account *, .ak-account *::before, .ak-account *::after { box-sizing: border-box; }
 .ak-account { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; }
 .ak-account[data-account="signed-in"] > .ak-account-signin, .ak-account:not([data-account="signed-in"]) > .ak-account-in { display: none; }
 .ak-account:not([data-account="signed-in"][data-who="none"]) > .ak-account-bare,
@@ -211,6 +213,12 @@
 .ak-account-icon { flex: none; color: var(--ak-soft); }
 .ak-account-out { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--ak-edge); }
 .ak-account-signout { color: var(--ak-soft); }
+/* The app's main place to go, right under who is signed in, set apart from the links (Sami, 5 Dec). */
+.ak-account-primary { padding: 4px 6px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--ak-edge); }
+.ak-account-primary a { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 10px;
+  background: var(--ak-accent); color: var(--ak-panel); font: 600 14px var(--ak-display); text-decoration: none; }
+.ak-account-primary a:hover { filter: brightness(.94); }
+.ak-account-primary a:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: 2px; }
 /* The theme switch's row, right above Sign out: phones only, where the header has no room for the switch. */
 .ak-account-theme { display: none; }
 /* Phone-only settings inside the menu (the theme switch, say): hidden on wider screens, where the app shows them itself. */

@@ -161,6 +161,20 @@ test('the flag ring\'s yellow is a deeper gold in light themes and the flag\'s o
   assert.match(css, /:root:not\(\[data-theme="light"\]\) \{[^}]*--ak-flag-yellow: #fcdd09/);
 });
 
+test('primary: the app\'s main link right under who is signed in, before the links; none unless given', () => {
+  const el = html({ who: MERON, primary: { label: 'Go to Dashboard', href: '/dashboard/' } });
+  const a = el.querySelector('.ak-account-head + .ak-account-primary a');
+  assert.deepEqual([a.textContent, a.getAttribute('href')], ['Go to Dashboard', '/dashboard/']);
+  assert.ok(el.querySelector('.ak-account-primary + .ak-account-links'), 'set apart, before the account links');
+  assert.equal(html({ who: MERON }).querySelector('.ak-account-primary'), null);
+});
+
+test('kit.css: the control sizes everything border-box, so a full-width row\'s hover stays inside the menu on any site', () => {
+  const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
+  assert.match(css, /\.ak-account, \.ak-account \*, \.ak-account \*::before, \.ak-account \*::after \{ box-sizing: border-box; \}/);
+  assert.match(css, /\.ak-account-primary a:hover \{ filter: brightness\(\.94\); \}/, 'hover darkens: the light text keeps its contrast');
+});
+
 test('two controls on one page each control their own menu', () => {
   const host = document.createElement('div');
   host.innerHTML = renderToString(h('div', null, h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } }), h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } })));
