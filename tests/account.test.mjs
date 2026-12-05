@@ -169,6 +169,12 @@ test('primary: the app\'s main link right under who is signed in, before the lin
   assert.equal(html({ who: MERON }).querySelector('.ak-account-primary'), null);
 });
 
+test('kit.css: the control sizes everything border-box, so a full-width row\'s hover stays inside the menu on any site', () => {
+  const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
+  assert.match(css, /\.ak-account, \.ak-account \*, \.ak-account \*::before, \.ak-account \*::after \{ box-sizing: border-box; \}/);
+  assert.match(css, /\.ak-account-primary a:hover \{ filter: brightness\(\.94\); \}/, 'hover darkens: the light text keeps its contrast');
+});
+
 test('two controls on one page each control their own menu', () => {
   const host = document.createElement('div');
   host.innerHTML = renderToString(h('div', null, h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } }), h(kit.AccountMenu, { who: MERON, signInHref: '/', signOut: { action: '/o' } })));
