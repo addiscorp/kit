@@ -163,4 +163,9 @@ test('kit.css: the bare Sign out shows only signed in with no one to show; the r
   const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
   assert.match(css, /\.ak-account:not\(\[data-account="signed-in"\]\[data-who="none"\]\) > \.ak-account-bare/);
   assert.match(css, /background: var\(--ak-account-ring, var\(--ak-accent\)\)/);
+  assert.match(css, /\.ak-account-links a:focus-visible, \.ak-account-signout:focus-visible \{[^}]*outline: 2px solid var\(--ak-accent\)/, 'keyboard focus is an outline (kit#27)');
+  assert.doesNotMatch(css, /\.ak-account[^{]*focus-visible[^{]*\{[^}]*outline: none/, 'no account focus style takes the outline away');
+  const phone = css.slice(css.indexOf('@media (max-width: 480px) {\n  .ak-account-first'));
+  assert.match(phone, /^@media \(max-width: 480px\) \{\n  \.ak-account-first \{ display: none; \}\n  \.ak-account-pill \{[^}]*background: none; box-shadow: none/, 'on a phone the pill is just the photo');
+  assert.match(phone, /\.ak-account-pill:hover, \.ak-account-pill\[aria-expanded="true"\] \{ box-shadow: none; \}/, 'no capsule ring on hover or while open either (it would beat the plain phone rule)');
 });
