@@ -208,4 +208,9 @@
 .ak-account-icon { flex: none; color: var(--ak-soft); }
 .ak-account-out { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--ak-edge); }
 .ak-account-signout { color: var(--ak-soft); }
-@media (max-width: 480px) { .ak-account-first { display: none; } .ak-account-pill { padding: 0 4px; } }
+/* On a phone the pill is just the photo in its ring: no name, no capsule around it (Sami, 5 Dec). */
+@media (max-width: 480px) {
+  .ak-account-first { display: none; }
+  .ak-account-pill { min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 50%; }
+  .ak-account-pill:hover .ak-account-ring, .ak-account-pill[aria-expanded="true"] .ak-account-ring { box-shadow: 0 0 0 2px var(--ak-edge); }
+}
