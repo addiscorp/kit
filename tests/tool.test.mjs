@@ -90,9 +90,9 @@ test('why lists three benefits and the other tools, linked to their sites, never
   assert.ok(!rows.some((r) => r.getAttribute('href') === 'https://woreda.addis.gg'), 'woreda must not list itself');
 });
 
-// Sami, 28 Nov: the card is "More from Addis", with no line under the title. ava leads; simien and gild are
-// in; rixse, kebele and gelada are out (their sites stay, so they keep their marks and colours).
-test('"More from Addis": ava first, then p8, simien, mirab, woreda, gild, harar, SecureCore; no subtitle', () => {
+// Sami, 28 Nov: the card is "More from Addis", with no line under the title. ava leads; simien is in; rixse and
+// kebele are out (their sites stay, so they keep their marks and colours). Sami, 5 Dec: gelada back in gild's place.
+test('"More from Addis": ava first, then p8, simien, mirab, woreda, gelada, harar, SecureCore; no subtitle', () => {
   const benefits = [{ title: 'a', text: '1' }, { title: 'b', text: '2' }, { title: 'c', text: '3' }];
   const card = page(h(kit.Why, { tool: 'rixse', benefits })).querySelector('.akt-family').parentElement;
   const h3 = card.querySelector('h3');
@@ -101,7 +101,7 @@ test('"More from Addis": ava first, then p8, simien, mirab, woreda, gild, harar,
   const rows = [...card.querySelectorAll('.akt-row')].map((r) => [r.querySelector('strong').textContent, r.getAttribute('href')]);
   assert.deepEqual(rows, [
     ['ava', 'https://heyava.ca'], ['p8', 'https://p8.addis.gg'], ['simien', 'https://simien.dev'], ['mirab', 'https://mirab.addis.gg'],
-    ['woreda', 'https://woreda.addis.gg'], ['gild', 'https://gild.addis.gg'], ['harar', 'https://harar.addis.gg'], ['SecureCore', 'https://securecore.addis.gg'],
+    ['woreda', 'https://woreda.addis.gg'], ['gelada', 'https://gelada.addis.gg'], ['harar', 'https://harar.addis.gg'], ['SecureCore', 'https://securecore.addis.gg'],
   ]);
   // Every row draws its own mark.
   assert.ok([...card.querySelectorAll('.akt-row strong')].every((s) => s.querySelector('svg')));
