@@ -75,6 +75,36 @@ const p8: License = {                                                   // a for
 - **`note`** on the page is for what the product must add: a part that keeps an upstream license.
 - **`href`** moves the page from `/license/`.
 
+## The account control
+
+`AccountMenu` is the standard account control for every Addis app (Sami, 5 Dec), top right, often in the
+Header's `end` slot. Signed out, it shows a plain "Sign in". Signed in, it shows a pill with the photo
+(or initial) in a ring and the first name. The pill opens a small menu:
+- the photo again, with a pencil to change it;
+- the name and email;
+- the account links;
+- "Sign out".
+
+Escape, a click outside, or focus leaving closes the menu.
+
+```tsx
+import { AccountMenu, accountLinks } from '@addiscorp/kit';
+
+<AccountMenu
+  who={{ name: 'Meron Tesfaye', initial: 'M', email: 'meron@example.com', avatarUrl }} // or null
+  signInHref="/auth/login/?returnTo=%2F"
+  signOut={{ action: '/auth/signout/' }}        // or { onSelect: () => … } in a desktop app
+  links={accountLinks()}                        // account.addis.gg's sections (the default)
+  ring="#FFE14D"                                // any CSS background; the addis flag by default
+  action={<a href="/dashboard/">Dashboard</a>}  // optional, beside the pill
+/>
+```
+
+A pre-rendered page renders it with `who={null}` and an `id`. It then calls `fillAccount(element, who)`
+before first paint, from an inline script that holds `fillAccount`'s source text (the function is
+self-contained), and again after hydration. Signed in with no one to show gives
+`fillAccount(element, null, true)`, which shows a bare "Sign out". `labels` translates the words.
+
 ## Make it yours
 
 - **Colours and fonts** are variables. Set your brand's after importing `kit.css`:
