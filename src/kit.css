@@ -14,31 +14,38 @@
   --ak-width: 1080px;
   --ak-font: ui-monospace, monospace;
   --ak-display: system-ui, sans-serif;
+  --ak-green: #078930;
+  --ak-red: #b3261e;
   --ak-flag-yellow: #c99700; /* the account ring's yellow: a deeper gold on light grounds */
 }
+/* Graphite defaults. Product palettes and consumer overrides still take precedence. */
 :root[data-theme="dark"] {
-  --ak-ground: #0b0c0e;
-  --ak-panel: #14161a;
-  --ak-menu: #14161a;
-  --ak-tile: #1b1d22;
-  --ak-ink: #eceae4;
-  --ak-soft: #b9b6ae;
-  --ak-accent: #6e9bff;
-  --ak-edge: #23252a;
+  --ak-ground: #151619;
+  --ak-panel: #1d1f23;
+  --ak-menu: #282b30;
+  --ak-tile: #1d1f23;
+  --ak-ink: #f1f2f4;
+  --ak-soft: #b9bec6;
+  --ak-accent: #e0e5eb;
+  --ak-edge: #3a3e46;
   --ak-header-bg: rgb(0 0 0 / .3);
+  --ak-green: #72ce9c;
+  --ak-red: #ff8388;
   --ak-flag-yellow: #fcdd09;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ak-ground: #0b0c0e;
-    --ak-panel: #14161a;
-    --ak-menu: #14161a;
-    --ak-tile: #1b1d22;
-    --ak-ink: #eceae4;
-    --ak-soft: #b9b6ae;
-    --ak-accent: #6e9bff;
-    --ak-edge: #23252a;
+    --ak-ground: #151619;
+    --ak-panel: #1d1f23;
+    --ak-menu: #282b30;
+    --ak-tile: #1d1f23;
+    --ak-ink: #f1f2f4;
+    --ak-soft: #b9bec6;
+    --ak-accent: #e0e5eb;
+    --ak-edge: #3a3e46;
     --ak-header-bg: rgb(0 0 0 / .3);
+    --ak-green: #72ce9c;
+    --ak-red: #ff8388;
     --ak-flag-yellow: #fcdd09;
   }
 }

@@ -157,6 +157,30 @@ import { ToolSite, Hero, Why, DocsLayout, Code, Step, Callout } from '@addiscorp
 - **Marks** (`MARKS`, `<Mark tool size />`) are inline SVG for light and dark; the cut-outs between parts are `var(--ak-cut)`, set to whatever is behind the mark.
 - **Fonts**: the site loads Urbanist, Instrument Sans and JetBrains Mono.
 
+## Graphite dark defaults and adoption
+
+`src/kit.css` is the shared theme source. Both explicit dark mode and the system-dark
+fallback use Graphite: ground `#151619`, panel/tile `#1D1F23`, menu `#282B30`, ink
+`#F1F2F4`, secondary text `#B9BEC6`, edge `#3A3E46`, neutral link/focus accent
+`#E0E5EB`, semantic green `#72CE9C` and red `#FF8388` (`--ak-green` / `--ak-red`).
+Light defaults and the flag ring are unchanged. The Addis tile and official flag
+colours are marks, not theme tokens; keep them unchanged in either theme.
+
+Consumers inherit these defaults only after installing this revision or a release
+containing it. A pinned npm version does not update itself. Sites overriding `--ak-*`
+keep their own values and must update those overrides separately. `ToolSite` maps
+`--ak-*` to its `--akt-*` palette: its shared dark ink/soft adopt Graphite, while
+`src/tool/palettes.css` keeps product grounds, cards, accents and explicit text
+exceptions (including Gild). No product layout or demo changes are required.
+
+The Addis homepage review pins the exact Git commit of this change over HTTPS.
+`npm ci` builds the Git dependency with its `prepare` script, so preview and CI use
+these sources without an unpublished npm version or a local sibling checkout.
+Review/merge Kit first, then the linked site PR. A release is optional for that
+commit-pinned preview; ordinary npm consumers need a later Kit version and lockfile
+bump. If the site switches back to an npm version, publish that version before
+updating and rebuilding the consumer. This PR does not publish or merge anything.
+
 ## Develop
 
 ```sh
