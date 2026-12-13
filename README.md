@@ -43,7 +43,7 @@ import { Header, Footer, HeaderButton, PersonIcon, themeBoot } from '@addiscorp/
 - **Groups** are tiles (numbered 1–9 in order across groups) or rows (`layout: 'list'`); a `searchOnly` group appears only as search matches. An item has a `href` or an `onSelect`, an optional `icon`, `detail` and `keywords`.
 - **`HeaderButton`**: a round button with a popover, one popover open at a time with the menu: account, notifications (`badge`), settings, or anything else.
 - **`Footer`**: who makes the site, the one copyright line (Addis Corp by default; `owner` changes it); the product's license (`MIT license`, to `/license/`) when `license` is passed; Terms and Privacy, which every Addis site links to the same pages on addis.gg (`TERMS_HREF`, `PRIVACY_HREF`), folded on a phone (600px and narrower) into one "legal" link to addis.gg/legal/ (`LEGAL_HREF`), which links to both; `extra`, a site's own control just before the theme switch (a button styled `ak-theme-toggle`); the light/dark switch.
-- **Theme**: `themeBoot` sets light or dark before paint (a `theme` cookie wins, else the system); `ThemeToggle` switches and remembers.
+- **Theme**: `ThemeScript` (or `themeBoot`) sets `<html data-theme>` and `color-scheme` before paint (a `theme` cookie wins, else the system); `themeFromCookie` validates the `theme` cookie on the server; `ThemeToggle` switches and remembers; `useTheme` observes `<html data-theme>` and system changes on the client. Server-safe helpers (`ThemeScript`, `themeFromCookie`, `themeBoot`) live in a module without `'use client'` and are also available from `@addiscorp/kit/theme/server` (client hook and switch from `@addiscorp/kit/theme` or `@addiscorp/kit`).
 
 ## The license
 
