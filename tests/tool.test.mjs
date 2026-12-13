@@ -230,3 +230,31 @@ test('gild’s mark is the gilded g: ivory tile in light, gold tile in dark (Sam
   const mark = doc.querySelector('.akt-brand .akt-mark');
   assert.ok(mark.querySelector('svg.akt-light #akt-gild-l-g') && mark.querySelector('svg.akt-dark #akt-gild-d-g'));
 });
+
+test('tool.css: rectangular surfaces use progressive squircles with scaled radii; dots and dashes stay round', () => {
+  const css = readFileSync(new URL('../dist/tool.css', import.meta.url), 'utf8');
+  const start = css.indexOf('@supports (corner-shape: squircle)');
+  assert.ok(start >= 0, 'tool.css has an @supports (corner-shape: squircle) block');
+  const end = css.indexOf('}\n}', start);
+  const block = css.slice(start, end >= 0 ? end + 3 : undefined);
+  for (const sel of [
+    '.akt-screen', '.akt-reel', '.akt-card', '.akt-callout', '.akt-step',
+    '.akt-code pre', '.akt-btn', '.akt-cmd', '.akt-side nav a', '.akt-copy',
+  ]) {
+    assert.ok(block.includes(sel), `${sel} adopts corner-shape: squircle`);
+  }
+  assert.match(block, /\.akt-screen, \.akt-reel, \.akt-card, \.akt-callout, \.akt-step \{ corner-shape: squircle; border-radius: 18px; \}/);
+  for (const keepRound of ['.akt-chrome', '.akt-tab', '.akt-dots', '.akt-dash']) {
+    assert.ok(!block.includes(keepRound), `${keepRound} stays circular or a pill dash`);
+  }
+});
+
+test('tile marks (p8, securecore, simien) draw superellipse paths instead of rounded-rect tiles', () => {
+  for (const id of ['p8', 'securecore', 'simien']) {
+    for (const v of ['light', 'dark']) {
+      const svg = kit.MARKS[id][v];
+      assert.doesNotMatch(svg, /<rect[^>]*rx="(?:5\.3|22)"/, `${id} ${v} uses a superellipse tile path`);
+      assert.match(svg, /<path d="M/, `${id} ${v} has a superellipse tile path`);
+    }
+  }
+});
