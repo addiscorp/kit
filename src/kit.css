@@ -241,3 +241,18 @@
   .ak-account-pill:hover, .ak-account-pill[aria-expanded="true"] { box-shadow: none; }
   .ak-account-pill:hover .ak-account-ring, .ak-account-pill[aria-expanded="true"] .ak-account-ring { box-shadow: 0 0 0 2px var(--ak-edge); }
 }
+
+/* Squircles instead of circular rounded rectangles where CSS Borders 4 is supported.
+   Rectangular radii scale ~1.4x–1.5x inside @supports so the superellipse curve matches
+   the circular fallback's visual softness. True circles (50%) and full pills (999px) stay round. */
+@supports (corner-shape: squircle) {
+  .ak-menu, .ak-popover, .ak-help { corner-shape: squircle; border-radius: 24px; }
+  .ak-account-menu { corner-shape: squircle; border-radius: 20px; }
+  .ak-tile, .ak-license-text { corner-shape: squircle; border-radius: 18px; }
+  .ak-search, .ak-account-primary a { corner-shape: squircle; border-radius: 14px; }
+  .ak-account-links a, .ak-account-signout { corner-shape: squircle; border-radius: 13px; }
+  .ak-row { corner-shape: squircle; border-radius: 12px; }
+  .ak-launcher img, .ak-launcher svg:first-child:not(.ak-chev) { corner-shape: squircle; border-radius: 9px; }
+  .ak-theme-toggle { corner-shape: squircle; border-radius: 6px; }
+  .ak-menu kbd:not(.ak-key-num), .ak-help kbd { corner-shape: squircle; border-radius: 5px; }
+}

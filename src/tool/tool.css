@@ -186,3 +186,14 @@
   .akt-side-note { display: none; }
   .akt-doc { padding: 28px 0 60px; }
 }
+
+/* Squircles instead of circular rounded rectangles where CSS Borders 4 is supported.
+   Rectangular radii scale ~1.4x–1.5x inside @supports so the superellipse curve matches
+   the circular fallback's visual softness. True circles (50%) and pill dashes stay round. */
+@supports (corner-shape: squircle) {
+  .akt-screen, .akt-reel, .akt-card, .akt-callout, .akt-step { corner-shape: squircle; border-radius: 18px; }
+  .akt-code pre { corner-shape: squircle; border-radius: 14px; }
+  .akt-btn, .akt-cmd { corner-shape: squircle; border-radius: 12px; }
+  .akt-side nav a { corner-shape: squircle; border-radius: 9px; }
+  .akt-copy { corner-shape: squircle; border-radius: 7px; }
+}

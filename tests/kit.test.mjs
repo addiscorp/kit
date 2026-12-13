@@ -157,3 +157,26 @@ test('typing with the menu open, outside the search box, starts a search on the 
   assert.deepEqual(went, ['https://github.com/x'], 'Enter opens the first match');
   act(() => root.unmount());
 });
+
+test('kit.css: rectangular surfaces use progressive squircles with scaled radii; circles and pills stay round', () => {
+  const css = readFileSync(new URL('../dist/kit.css', import.meta.url), 'utf8');
+  const start = css.indexOf('@supports (corner-shape: squircle)');
+  assert.ok(start >= 0, 'kit.css has an @supports (corner-shape: squircle) block');
+  const block = css.slice(start);
+  for (const sel of [
+    '.ak-menu', '.ak-popover', '.ak-help', '.ak-account-menu', '.ak-tile',
+    '.ak-license-text', '.ak-search', '.ak-account-primary a',
+    '.ak-account-links a', '.ak-account-signout', '.ak-row',
+    '.ak-launcher img', '.ak-theme-toggle', '.ak-help kbd',
+  ]) {
+    assert.ok(block.includes(sel), `${sel} adopts corner-shape: squircle`);
+  }
+  assert.match(block, /\.ak-menu, \.ak-popover, \.ak-help \{ corner-shape: squircle; border-radius: 24px; \}/);
+  assert.match(block, /\.ak-account-menu \{ corner-shape: squircle; border-radius: 20px; \}/);
+  for (const keepRound of [
+    '.ak-profile-btn', '.ak-icon-btn', '.ak-badge', '.ak-owner-mark',
+    '.ak-pill', '.ak-account-signin', '.ak-account-pill', '.ak-account-ring', '.ak-account-edit',
+  ]) {
+    assert.ok(!block.includes(keepRound), `${keepRound} stays circular or a full pill`);
+  }
+});
