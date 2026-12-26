@@ -11,9 +11,9 @@ import { ThemeToggle } from '../theme/index.js';
 
 export type Owner = { name: string; href: string; logo: ReactNode };
 
-/** Addis Corp, the default owner. */
+/** Addis, the default owner. */
 export const ADDIS: Owner = {
-  name: 'Addis Corp',
+  name: 'Addis',
   href: 'https://addisresearch.com',
   logo: <AddisMark />,
 };
