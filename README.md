@@ -42,7 +42,7 @@ import { Header, Footer, HeaderButton, PersonIcon, themeBoot } from '@addiscorp/
 - **The menu**: the brand button opens it; ⌘M / Ctrl+M opens and closes it; ⌘S, Ctrl+S or `/` opens it on search; typing anywhere searches; ↑ ↓ move, Enter opens, 1–9 open a numbered tile, Esc closes, `?` lists the shortcuts. A click outside or a navigation closes it.
 - **Groups** are tiles (numbered 1–9 in order across groups) or rows (`layout: 'list'`); a `searchOnly` group appears only as search matches. An item has a `href` or an `onSelect`, an optional `icon`, `detail` and `keywords`.
 - **`HeaderButton`**: a round button with a popover, one popover open at a time with the menu: account, notifications (`badge`), settings, or anything else.
-- **`Footer`**: who makes the site, the one copyright line (Addis Corp by default; `owner` changes it); the product's license (`MIT license`, to `/license/`) when `license` is passed; Terms and Privacy, which every Addis site links to the same pages on addis.gg (`TERMS_HREF`, `PRIVACY_HREF`), folded on a phone (600px and narrower) into one "legal" link to addis.gg/legal/ (`LEGAL_HREF`), which links to both; `extra`, a site's own control just before the theme switch (a button styled `ak-theme-toggle`); the light/dark switch.
+- **`Footer`**: who makes the site, the one copyright line (Addis Corp by default; `owner` changes it); the product's license (`MIT license`, to `/license/`) when `license` is passed; Terms and Privacy, which every Addis site links to the same pages on addisresearch.com (`TERMS_HREF`, `PRIVACY_HREF`), folded on a phone (600px and narrower) into one "legal" link to addisresearch.com/legal/ (`LEGAL_HREF`), which links to both; `extra`, a site's own control just before the theme switch (a button styled `ak-theme-toggle`); the light/dark switch.
 - **Theme**: `ThemeScript` (or `themeBoot`) sets `<html data-theme>` and `color-scheme` before paint (a `theme` cookie wins, else the system); `themeFromCookie` validates the `theme` cookie on the server; `ThemeToggle` switches and remembers; `useTheme` observes `<html data-theme>` and system changes on the client. Server-safe helpers (`ThemeScript`, `themeFromCookie`, `themeBoot`) live in a module without `'use client'` and are also available from `@addiscorp/kit/theme/server` (client hook and switch from `@addiscorp/kit/theme` or `@addiscorp/kit`).
 
 ## The license
@@ -94,7 +94,7 @@ import { AccountMenu, accountLinks } from '@addiscorp/kit';
   who={{ name: 'Meron Tesfaye', initial: 'M', email: 'meron@example.com', avatarUrl }} // or null
   signInHref="/auth/login/?returnTo=%2F"
   signOut={{ action: '/auth/signout/' }}        // or { onSelect: () => … } in a desktop app
-  links={accountLinks()}                        // account.addis.gg's sections (the default)
+  links={accountLinks()}                        // account.addisresearch.com's sections (the default)
   ring="#FFE14D"                                // any CSS background; the addis flag by default
   action={<a href="/dashboard/">Dashboard</a>}  // optional, beside the pill
 />
@@ -139,7 +139,7 @@ import { ToolSite, Hero, Why, DocsLayout, Code, Step, Callout } from '@addiscorp
     headline={{ before: 'Agents in VMs on ', accent: 'your own machine', after: '.' }}
     sub="The agent never holds a credential."
     github="https://github.com/addiscorp/mirab"
-    installs={[{ label: 'install the cli', command: 'curl -fsSL https://mirab-releases.addis.gg/install.sh | sh' }]}
+    installs={[{ label: 'install the cli', command: 'curl -fsSL https://mirab-releases.addisresearch.com/install.sh | sh' }]}
     reel={[{ title: '~/ops', caption: 'an agent is a folder', lines: [{ text: 'mirab init ops', kind: 'command' }] }]}
   />
   <Why tool="mirab" benefits={[…three…]} />
@@ -151,7 +151,7 @@ import { ToolSite, Hero, Why, DocsLayout, Code, Step, Callout } from '@addiscorp
 ```
 
 - **Status and license**: nothing is 1.0 yet, so every tool's hero says where it stands and how it's licensed, in two pills of one shape, side by side above the buttons: ( Status: Alpha | Beta ) ( License: MIT ). The pills carry only that; anything longer goes in the words. `ProductPills` is the pair for any other page; `StatusPill`, `LicensePill`, `statusText` and `LICENSE_PILL_TEXT` are its parts.
-- **The header** is the mark, the name and `docs`. A tool that has more to link adds it after docs with `links` (p8: `links={[{ label: 'test suite', href: 'https://p8-test-suite.addis.gg' }]}`).
+- **The header** is the mark, the name and `docs`. A tool that has more to link adds it after docs with `links` (p8: `links={[{ label: 'test suite', href: 'https://p8-test-suite.addisresearch.com' }]}`).
 - **The reel** is CSS only: its scenes play in turn, 5 s each, and each scene's lines appear one after another. With reduced motion it shows the first scene, still.
 - **Colours**: `data-tool` picks the tool's palette (`src/tool/palettes.css`, generated from its colour layout): one pale ground in light mode, a ground tinted with the brand in dark. The kit's footer and theme switch take the same colours.
 - **Marks** (`MARKS`, `<Mark tool size />`) are inline SVG for light and dark; the cut-outs between parts are `var(--ak-cut)`, set to whatever is behind the mark.

@@ -1,9 +1,9 @@
 // The footer every Addis site shares (Sami, 27 Nov): on the left who makes the
 // site, the one copyright line; on the right terms · privacy · the light/dark
-// switch. Terms and privacy are the same two pages on addis.gg for the whole
+// switch. Terms and privacy are the same two pages on addisresearch.com for the whole
 // family of sites. The site's own name and its license stay out of the footer:
 // the license is the hero's "License: MIT" pill and the /license/ page.
-// On a phone, terms and privacy fold into one "legal" link, addis.gg/legal/,
+// On a phone, terms and privacy fold into one "legal" link, addisresearch.com/legal/,
 // a page that links to both (Sami, 28 Nov). `extra`: a site's own switch
 // beside the theme switch (heyava.ca's tail switch, on phones).
 import type { ReactNode } from 'react';
@@ -14,15 +14,15 @@ export type Owner = { name: string; href: string; logo: ReactNode };
 /** Addis Corp, the default owner. */
 export const ADDIS: Owner = {
   name: 'Addis Corp',
-  href: 'https://addis.gg',
+  href: 'https://addisresearch.com',
   logo: <AddisMark />,
 };
 
-/** The terms and privacy pages: one place on addis.gg for every Addis site. */
-export const TERMS_HREF = 'https://addis.gg/terms/';
-export const PRIVACY_HREF = 'https://addis.gg/privacy/';
-/** One link to both, on a phone: addis.gg/legal/ links to terms and privacy. */
-export const LEGAL_HREF = 'https://addis.gg/legal/';
+/** The terms and privacy pages: one place on addisresearch.com for every Addis site. */
+export const TERMS_HREF = 'https://addisresearch.com/terms/';
+export const PRIVACY_HREF = 'https://addisresearch.com/privacy/';
+/** One link to both, on a phone: addisresearch.com/legal/ links to terms and privacy. */
+export const LEGAL_HREF = 'https://addisresearch.com/legal/';
 
 export type FooterProps = {
   owner?: Owner;

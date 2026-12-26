@@ -34,26 +34,26 @@ test('the site wraps the page in the tool’s colours, with only docs in the hea
   assert.ok(doc.querySelector('.akt-brand .akt-mark .akt-light'), 'light mark');
   assert.ok(doc.querySelector('.akt-brand .akt-mark .akt-dark'), 'dark mark');
   assert.ok(doc.getElementById('body'));
-  assert.doesNotMatch(doc.querySelector('.ak-foot').textContent, /harar\.addis\.gg/, 'the footer leaves out the site\'s own address (Sami, 27 Nov)');
+  assert.doesNotMatch(doc.querySelector('.ak-foot').textContent, /harar\.addisresearch\.com/, 'the footer leaves out the site\'s own address (Sami, 27 Nov)');
 });
 
 test('a site can add its own header links, after docs', () => {
-  const doc = page(h(kit.ToolSite, { tool: 'p8', links: [{ label: 'test suite', href: 'https://p8-test-suite.addis.gg' }] }, h('p', null, 'hi')));
+  const doc = page(h(kit.ToolSite, { tool: 'p8', links: [{ label: 'test suite', href: 'https://p8-test-suite.addisresearch.com' }] }, h('p', null, 'hi')));
   assert.deepEqual([...doc.querySelectorAll('.akt-header nav a')].map((a) => [a.textContent, a.getAttribute('href')]),
-    [['docs', '/docs/'], ['test suite', 'https://p8-test-suite.addis.gg']]);
+    [['docs', '/docs/'], ['test suite', 'https://p8-test-suite.addisresearch.com']]);
 });
 
 test('the hero has the headline, the buttons, every install command and the reel', () => {
   const doc = page(h(kit.Hero, {
     headline: { before: 'Agents in VMs on ', accent: 'your own machine', after: '.' }, sub: 'No keys inside.',
     github: 'https://github.com/addiscorp/mirab',
-    installs: [{ label: 'install the cli', command: 'curl -fsSL https://mirab.addis.gg/install.sh | sh' }, { label: 'or', command: 'npm i -g mirab' }],
+    installs: [{ label: 'install the cli', command: 'curl -fsSL https://mirab.addisresearch.com/install.sh | sh' }, { label: 'or', command: 'npm i -g mirab' }],
     reel,
   }));
   assert.equal(doc.querySelector('h1').textContent, 'Agents in VMs on your own machine.');
   assert.equal(doc.querySelector('h1 em').textContent, 'your own machine');
   assert.deepEqual([...doc.querySelectorAll('.akt-btn')].map((a) => a.getAttribute('href')), ['/docs/', 'https://github.com/addiscorp/mirab']);
-  assert.deepEqual([...doc.querySelectorAll('.akt-cmd code')].map((c) => c.textContent), ['$ curl -fsSL https://mirab.addis.gg/install.sh | sh', '$ npm i -g mirab']);
+  assert.deepEqual([...doc.querySelectorAll('.akt-cmd code')].map((c) => c.textContent), ['$ curl -fsSL https://mirab.addisresearch.com/install.sh | sh', '$ npm i -g mirab']);
   assert.equal(doc.querySelectorAll('.akt-copy').length, 2);
   assert.equal(doc.querySelectorAll('.akt-scene').length, 2);
   assert.equal(doc.querySelectorAll('.akt-dots i').length, 2);
@@ -87,7 +87,7 @@ test('why lists three benefits and the other tools, linked to their sites, never
   assert.equal(doc.querySelectorAll('.akt-dash').length, 3);
   const rows = [...doc.querySelectorAll('.akt-row')];
   assert.deepEqual(rows.map((r) => r.getAttribute('href')), kit.FAMILY.filter((id) => id !== 'woreda').map((id) => `https://${kit.toolInfo(id).domain}`));
-  assert.ok(!rows.some((r) => r.getAttribute('href') === 'https://woreda.addis.gg'), 'woreda must not list itself');
+  assert.ok(!rows.some((r) => r.getAttribute('href') === 'https://woreda.addisresearch.com'), 'woreda must not list itself');
 });
 
 // Sami, 28 Nov: the card is "More from Addis", with no line under the title. ava leads; simien is in; rixse and
@@ -100,8 +100,8 @@ test('"More from Addis": ava first, then p8, simien, mirab, woreda, gelada, hara
   assert.equal(h3.querySelector('small'), null);
   const rows = [...card.querySelectorAll('.akt-row')].map((r) => [r.querySelector('strong').textContent, r.getAttribute('href')]);
   assert.deepEqual(rows, [
-    ['ava', 'https://heyava.ca'], ['p8', 'https://p8.addis.gg'], ['simien', 'https://simien.dev'], ['mirab', 'https://mirab.addis.gg'],
-    ['woreda', 'https://woreda.addis.gg'], ['gelada', 'https://gelada.addis.gg'], ['harar', 'https://harar.addis.gg'], ['SecureCore', 'https://securecore.addis.gg'],
+    ['ava', 'https://heyava.ca'], ['p8', 'https://p8.addisresearch.com'], ['simien', 'https://simien.dev'], ['mirab', 'https://mirab.addisresearch.com'],
+    ['woreda', 'https://woreda.addisresearch.com'], ['gelada', 'https://gelada.addisresearch.com'], ['harar', 'https://harar.addisresearch.com'], ['SecureCore', 'https://securecore.addisresearch.com'],
   ]);
   // Every row draws its own mark.
   assert.ok([...card.querySelectorAll('.akt-row strong')].every((s) => s.querySelector('svg')));

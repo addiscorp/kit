@@ -37,11 +37,11 @@ export type AccountLabels = {
 export const ACCOUNT_LABELS: AccountLabels = { signIn: 'Sign in', signOut: 'Sign out', menu: 'Your account', menuNamed: 'Signed in as {name}', theme: 'Appearance', changePicture: 'Change your picture' };
 
 /**
- * account.addis.gg's sections for every Addis account (addiscorp/account lib/account-paths.ts, without
+ * account.addisresearch.com's sections for every Addis account (addiscorp/account lib/account-paths.ts, without
  * the staff-only ones), in its order and words; `family` adds Ava's Family. Titles only: short labels
  * translate cleanly.
  */
-export function accountLinks(origin = 'https://account.addis.gg', { family = false } = {}): AccountLink[] {
+export function accountLinks(origin = 'https://account.addisresearch.com', { family = false } = {}): AccountLink[] {
   return [
     { label: 'Account', href: `${origin}/account`, icon: 'account' },
     { label: 'Security', href: `${origin}/account/security`, icon: 'security' },

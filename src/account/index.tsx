@@ -5,8 +5,8 @@
 // the app's account links, then "Sign out". Escape, a click outside, or focus leaving closes it.
 //
 // Two ways to use it:
-// - An app that knows who is signed in when it renders (account.addis.gg, staff) passes `who`.
-// - A pre-rendered site (addis.gg, heyava.ca) renders it with `who={null}` and fills it before first paint
+// - An app that knows who is signed in when it renders (account.addisresearch.com, staff) passes `who`.
+// - A pre-rendered site (addisresearch.com, heyava.ca) renders it with `who={null}` and fills it before first paint
 //   with `fillAccount`, from an inline script right after it and again once React has hydrated. React then
 //   never draws the name or photo itself, so hydration has nothing to disagree with: every text node it
 //   could disagree on holds one placeholder character and carries suppressHydrationWarning.
@@ -22,9 +22,9 @@ export type AccountMenuProps = {
   signInHref: string;
   /** "Sign out": a POST to `action` (a website), or `onSelect` (a desktop app). */
   signOut: { action: string } | { onSelect: () => void };
-  /** The menu's links. Default: account.addis.gg's sections. */
+  /** The menu's links. Default: account.addisresearch.com's sections. */
   links?: AccountLink[];
-  /** Where the pencil on the photo goes. Default: the Avatar section of account.addis.gg. */
+  /** Where the pencil on the photo goes. Default: the Avatar section of account.addisresearch.com. */
   pictureHref?: string;
   /**
    * The ring around the photo: any CSS background (a colour or a gradient). Default: the addis flag. `null` writes
@@ -92,7 +92,7 @@ function Photo({ who, size }: { who: AccountWho | null; size: number }) {
   );
 }
 
-export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addis.gg/account#avatar', ring = ADDIS_RING, action, primary, phoneSettings, theme = true, labels, id, read }: AccountMenuProps) {
+export function AccountMenu({ who, signInHref, signOut, links = accountLinks(), pictureHref = 'https://account.addisresearch.com/account#avatar', ring = ADDIS_RING, action, primary, phoneSettings, theme = true, labels, id, read }: AccountMenuProps) {
   const words = { ...ACCOUNT_LABELS, ...labels };
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
