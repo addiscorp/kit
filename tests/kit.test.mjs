@@ -123,9 +123,9 @@ test('? shows the shortcuts; renderItem draws items the app’s way', async () =
   act(() => root.unmount());
 });
 
-test('the footer: Addis Corp once on the left; terms · privacy · theme switch on the right (Sami, 27 Nov)', () => {
+test('the footer: Addis once on the left; terms · privacy · theme switch on the right (Sami, 27 Nov)', () => {
   const html = renderToString(h(kit.Footer, { year: 2026 }));
-  assert.match(html, /© <!-- -->2026<!-- --> <!-- -->Addis Corp/);
+  assert.match(html, /© <!-- -->2026<!-- --> <!-- -->Addis</);
   assert.match(html, /href="https:\/\/addisresearch\.com"/);
   assert.equal(html.match(/©/g).length, 1, 'one copyright line');
   const end = html.slice(html.indexOf('class="ak-foot-end"'));
