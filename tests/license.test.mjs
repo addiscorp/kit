@@ -35,7 +35,7 @@ test('the footer never shows the license or a second copyright; the tool site ke
   for (const doc of [page(h(kit.Footer, {})), page(h(kit.ToolSite, { tool: 'harar' }, h('p', null, 'x')))]) {
     const foot = doc.querySelector('.ak-foot');
     assert.equal(foot.querySelector('.ak-license'), null);
-    assert.doesNotMatch(foot.textContent, /MIT|Sami Fouad|addis\.gg$/);
+    assert.doesNotMatch(foot.textContent, /MIT|Sami Fouad|addisresearch\.com$/);
     assert.equal((foot.textContent.match(/©/g) ?? []).length, 1);
   }
 });

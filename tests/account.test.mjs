@@ -50,10 +50,10 @@ test('signed in: the pill shows the first name and photo; the menu starts closed
   assert.equal(menu.querySelector('.ak-account-name').textContent, 'Meron Tesfaye');
   assert.equal(menu.querySelector('.ak-account-email').textContent, 'meron@example.test');
   assert.deepEqual([...menu.querySelectorAll('.ak-account-links a')].map((a) => [a.textContent, a.getAttribute('href')]), [
-    ['Account', 'https://account.addis.gg/account'], ['Security', 'https://account.addis.gg/account/security'],
-    ['Apps', 'https://account.addis.gg/account/apps'], ['Support', 'https://account.addis.gg/account/support'],
+    ['Account', 'https://account.addisresearch.com/account'], ['Security', 'https://account.addisresearch.com/account/security'],
+    ['Apps', 'https://account.addisresearch.com/account/apps'], ['Support', 'https://account.addisresearch.com/account/support'],
   ]);
-  assert.equal(menu.querySelector('.ak-account-edit').getAttribute('href'), 'https://account.addis.gg/account#avatar');
+  assert.equal(menu.querySelector('.ak-account-edit').getAttribute('href'), 'https://account.addisresearch.com/account#avatar');
   const out = menu.querySelector('form.ak-account-out');
   assert.equal(out.getAttribute('action'), '/auth/signout/');
   assert.equal(out.getAttribute('method'), 'post');

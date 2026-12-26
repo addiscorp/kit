@@ -28,7 +28,7 @@ export function Mark({ tool, size = 26 }: { tool: ToolId; size?: number }) {
   );
 }
 
-/** A link in a tool site's header, after docs: `{ label: 'test suite', href: 'https://p8-test-suite.addis.gg' }`. */
+/** A link in a tool site's header, after docs: `{ label: 'test suite', href: 'https://p8-test-suite.addisresearch.com' }`. */
 export type HeaderLink = { label: string; href: string };
 
 /** Everything a tool site shows sits inside this: it sets the tool's colours, the header and the footer. */
