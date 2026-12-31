@@ -123,16 +123,25 @@ test('? shows the shortcuts; renderItem draws items the app’s way', async () =
   act(() => root.unmount());
 });
 
-test('the footer: Addis once on the left; terms · privacy · theme switch on the right (Sami, 27 Nov)', () => {
+test('the footer: Addis once on the left; advisories · incidents · terms · privacy · theme switch on the right', () => {
   const html = renderToString(h(kit.Footer, { year: 2026 }));
   assert.match(html, /© <!-- -->2026<!-- --> <!-- -->Addis</);
   assert.match(html, /href="https:\/\/addisresearch\.com"/);
   assert.equal(html.match(/©/g).length, 1, 'one copyright line');
   const end = html.slice(html.indexOf('class="ak-foot-end"'));
-  const links = [...end.matchAll(/<a class="([^"]+)" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[3], m[2], m[1]]);
-  assert.deepEqual(links, [['terms', 'https://addisresearch.com/terms/', 'ak-foot-wide'], ['privacy', 'https://addisresearch.com/privacy/', 'ak-foot-wide'], ['legal', 'https://addisresearch.com/legal/', 'ak-foot-narrow']]);
+  const links = [...end.matchAll(/<a(?: class="([^"]+)")? href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[3], m[2], m[1] ?? '']);
+  assert.deepEqual(links, [
+    ['advisories', 'https://advisories.addisresearch.com', ''],
+    ['incidents', 'https://incidents.addisresearch.com', ''],
+    ['terms', 'https://addisresearch.com/terms/', 'ak-foot-wide'],
+    ['privacy', 'https://addisresearch.com/privacy/', 'ak-foot-wide'],
+    ['legal', 'https://addisresearch.com/legal/', 'ak-foot-narrow'],
+  ]);
   assert.ok(end.indexOf('legal') < end.indexOf('ak-theme'), 'the theme switch comes last');
-  assert.deepEqual([kit.TERMS_HREF, kit.PRIVACY_HREF, kit.LEGAL_HREF], ['https://addisresearch.com/terms/', 'https://addisresearch.com/privacy/', 'https://addisresearch.com/legal/']);
+  assert.deepEqual(
+    [kit.ADVISORIES_HREF, kit.INCIDENTS_HREF, kit.TERMS_HREF, kit.PRIVACY_HREF, kit.LEGAL_HREF],
+    ['https://advisories.addisresearch.com', 'https://incidents.addisresearch.com', 'https://addisresearch.com/terms/', 'https://addisresearch.com/privacy/', 'https://addisresearch.com/legal/'],
+  );
 });
 
 test('the footer on a phone: terms and privacy fold into one "legal" link (Sami, 28 Nov); a site\'s own switch sits just before the theme switch', () => {

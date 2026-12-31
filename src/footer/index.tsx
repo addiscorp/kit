@@ -1,11 +1,12 @@
 // The footer every Addis site shares (Sami, 27 Nov): on the left who makes the
-// site, the one copyright line; on the right terms · privacy · the light/dark
-// switch. Terms and privacy are the same two pages on addisresearch.com for the whole
-// family of sites. The site's own name and its license stay out of the footer:
-// the license is the hero's "License: MIT" pill and the /license/ page.
-// On a phone, terms and privacy fold into one "legal" link, addisresearch.com/legal/,
-// a page that links to both (Sami, 28 Nov). `extra`: a site's own switch
-// beside the theme switch (heyava.ca's tail switch, on phones).
+// site, the one copyright line; on the right advisories · incidents · terms ·
+// privacy · the light/dark switch. Terms and privacy are the same two pages on
+// addisresearch.com for the whole family of sites; advisories and incidents
+// link to our shared public trackers. The site's own name and its license stay
+// out of the footer: the license is the hero's "License: MIT" pill and the
+// /license/ page. On a phone, terms and privacy fold into one "legal" link,
+// addisresearch.com/legal/, a page that links to both (Sami, 28 Nov). `extra`:
+// a site's own switch beside the theme switch (heyava.ca's tail switch, on phones).
 import type { ReactNode } from 'react';
 import { ThemeToggle } from '../theme/index.js';
 
@@ -18,6 +19,9 @@ export const ADDIS: Owner = {
   logo: <AddisMark />,
 };
 
+/** Public security trackers shared across Addis sites. */
+export const ADVISORIES_HREF = 'https://advisories.addisresearch.com';
+export const INCIDENTS_HREF = 'https://incidents.addisresearch.com';
 /** The terms and privacy pages: one place on addisresearch.com for every Addis site. */
 export const TERMS_HREF = 'https://addisresearch.com/terms/';
 export const PRIVACY_HREF = 'https://addisresearch.com/privacy/';
@@ -41,7 +45,9 @@ export function Footer({ owner = ADDIS, year = new Date().getFullYear(), note, e
         {owner.logo}
         © {year} {owner.name}
       </a>
-      <nav className="ak-foot-end" aria-label="Legal">
+      <nav className="ak-foot-end" aria-label="Footer">
+        <a href={ADVISORIES_HREF}>advisories</a>
+        <a href={INCIDENTS_HREF}>incidents</a>
         <a className="ak-foot-wide" href={TERMS_HREF}>terms</a>
         <a className="ak-foot-wide" href={PRIVACY_HREF}>privacy</a>
         <a className="ak-foot-narrow" href={LEGAL_HREF}>legal</a>
